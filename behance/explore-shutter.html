@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Structure to feeling</title><style>@font-face{font-family:OS;src:url(a/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:OS;src:url(a/old-standard-tt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-latin-400-italic.woff2);unicode-range:U+0000-024F,U+2010-2027}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF,U+20BD}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}
+@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+
+/* dark tokens on surface/night #0D1112: #E9E7E2 · #C3C7C5 · #A8AEAD · border #3A4245 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0d1112}
+body{width:1400px;height:1240px;position:relative;color:#e9e7e2;font-family:RF;-webkit-font-smoothing:antialiased;overflow:hidden}
+.lab{position:absolute;left:80px;top:40px;font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#a8aead}
+h2{position:absolute;left:80px;top:80px;font:400 96px/100px OS,serif;font-weight:400;letter-spacing:-.02em}
+h2 em{display:block}
+html[lang=ru] h2{font-size:88px;line-height:96px}
+.hint{position:absolute;left:1027.33px;top:96px;width:292.67px;font:400 16px/24px RF;color:#c3c7c5}
+.cmp{position:absolute;left:80px;top:344px;width:1240px;height:775px;border-radius:8px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);touch-action:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#e9e7e2}
+.knob{position:absolute;top:50%;left:var(--x);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#e9e7e2;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.knob svg{width:22px;height:22px;stroke:#242b2d;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag{position:absolute;bottom:20px;padding:6px 12px;border-radius:999px;background:#242b2d;font:500 12px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#e9e7e2}
+.tag.l{left:20px}.tag.r{right:20px}
+.cmp:focus-visible{outline:2px solid #e9e7e2;outline-offset:4px}
+</style></head><body>
+<p class="lab" data-ru="От структуры к экрану">From structure to screen</p>
+<h2 data-ru="Сначала смысл. <em>Затем — ощущение.</em>">Structure first. <em>Then the feeling.</em></h2>
+<p class="hint" data-ru="Потяните разделитель: тот же блок программы — вайрфрейм и финальный экран.">Drag the divider: the same programme block as a wireframe and as the final screen.</p>
+<div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="Wireframe and final design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+ <img src="a/wf/sh-ui.jpg" alt="Final design: programme, five day chapters with photos">
+ <img class="top" src="a/wf/sh-wf.jpg" alt="Wireframe: programme, five day chapters with photo placeholders">
+ <div class="bar"></div><div class="knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+ <span class="tag l" data-ru="Вайрфрейм">Wireframe</span><span class="tag r" data-ru="Финальный экран">Final screen</span>
+</div>
+<script>
+const c=document.getElementById('cmp');let v=50,drag=false,user=false;
+const set=p=>{v=Math.max(0,Math.min(100,p));c.style.setProperty('--x',v+'%');c.setAttribute('aria-valuenow',Math.round(v))};
+const at=e=>{const r=c.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
+c.addEventListener('pointerdown',e=>{drag=true;user=true;c.setPointerCapture(e.pointerId);set(at(e))});
+c.addEventListener('pointermove',e=>{if(drag)set(at(e))});c.addEventListener('pointerup',()=>drag=false);
+c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){user=true;set(v-5)}if(e.key==='ArrowRight'){user=true;set(v+5)}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){set(88);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const t0=performance.now();const f=n=>{if(user)return;const p=Math.min(1,(n-t0)/2600),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;set(88-76*e);if(p<1)requestAnimationFrame(f);else setTimeout(()=>{if(user)return;const t1=performance.now();const g=m=>{if(user)return;const q=Math.min(1,(m-t1)/1600),k=1-Math.pow(1-q,3);set(12+38*k);if(q<1)requestAnimationFrame(g)};requestAnimationFrame(g)},900)};requestAnimationFrame(f)}},{threshold:.5});io.observe(c)}
+const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
+function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
+addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
+</script></body></html>
