@@ -379,6 +379,11 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
   <iframe src="ds/ds.html?v=11301230" title="Design system" scrolling="no" style="position:static;display:block;width:1400px;height:5340px;border:0"></iframe>
 </section>
 
+<!-- 04 · Validate — usability testing (approved SLIDE-13 text) + final (SLIDE-14 and contact card) -->
+<section class="spread" id="final" aria-label="Usability testing and final" style="background:#f3f1ec">
+  <iframe src="final.html?v=11301250" title="Usability testing and final" scrolling="no" style="position:static;display:block;width:1400px;height:5272px;border:0"></iframe>
+</section>
+
 </main>
 
 <script>
@@ -398,7 +403,7 @@ function setLang(l){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
   iaLabels.forEach(x=>{x.el.querySelector('span').textContent=l==='ru'?x.ru:x.en});
   if(window.__iaWire)window.__iaWire();
-  document.querySelectorAll('#challenge iframe,#jobs iframe,#competitive iframe,#decisions iframe,#cjm iframe,#interviews iframe,#insights iframe,#explore iframe,#interface iframe,#design-system iframe').forEach(f=>{try{f.contentWindow.postMessage(l,'*')}catch(e){}});try{localStorage.setItem('altai-case-lang',l)}catch(e){}
+  document.querySelectorAll('#challenge iframe,#jobs iframe,#competitive iframe,#decisions iframe,#cjm iframe,#interviews iframe,#insights iframe,#explore iframe,#interface iframe,#design-system iframe,#final iframe').forEach(f=>{try{f.contentWindow.postMessage(l,'*')}catch(e){}});try{localStorage.setItem('altai-case-lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
