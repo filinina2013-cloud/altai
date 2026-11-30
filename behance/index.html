@@ -99,7 +99,7 @@ h1,h2,h3,h4{margin:0;font-weight:400}
 #opening .tag.t1{left:96px} #opening .tag.t2{left:1090px;width:232px;text-align:right}
 
 /* ============ S02 overview · B1 immersive editorial (grid 1400 / 80 / 24, 8px baseline) ============ */
-#overview{background:#f3f1ec;height:1000px}
+#overview{background:#f3f1ec;height:1080px}
 #overview .run{padding:48px 80px 0}
 #overview figure{position:absolute;overflow:hidden}
 #overview figure img{width:100%;height:100%;object-fit:cover}
@@ -107,9 +107,10 @@ h1,h2,h3,h4{margin:0;font-weight:400}
 #overview h2{position:absolute;white-space:nowrap;font-family:OS,serif;font-weight:400;letter-spacing:-.015em;color:var(--ink)}
 #overview h2 em{font-style:italic;color:var(--larch)} /* color/text/warm #8f4a1c */
 #overview .desc{position:absolute;font:400 22px/1.5 RF;color:var(--ink)}
-#overview .strip{position:absolute;left:80px;width:1240px;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:24px;border-top:1px solid var(--hair);padding-top:16px}
-#overview .strip dt{font:400 16px/1.4 RF;color:var(--ink-3);margin-bottom:8px}
-#overview .strip dd{margin:0;font:400 20px/1.4 RF}
+#overview .strip{position:absolute;left:80px;width:1240px;margin:0;display:grid;grid-template-columns:repeat(2,608px);grid-auto-flow:column;grid-template-rows:repeat(3,auto);column-gap:24px;row-gap:20px}
+#overview .strip div{display:grid;grid-template-columns:186.67px 1fr;column-gap:24px;align-items:baseline}
+#overview .strip dt{margin:0;font:400 16px/24px RF;color:var(--ink-3)}
+#overview .strip dd{margin:0;font:400 20px/28px RF;color:var(--ink)}
 
 /* ============ S03 chapter opener ============ */
 .opener{height:900px;color:var(--on)}
@@ -272,7 +273,7 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
   <p class="rv d2" id="origin-line" style="position:absolute;left:501.33px;top:720px;width:397.33px;margin:0;text-align:center;font:400 15px/24px RF;color:var(--ink-3)" data-ru="Проект появился в 2024 году как коммерческая памятка для участников. В 2026 году я самостоятельно переосмыслила его как сайт поездки со встроенной памяткой.">Originally created in 2024 as a commercial participant guide, ALTAI was independently reimagined in 2026 as a travel website with an integrated participant guide.</p>
   <figure class="rv d2" style="left:1028px;top:160px;width:372px;height:440px"><img src="a/trip-inside.jpg" alt="Evening by the fire at the base" style="object-position:28% 50%"></figure>
   <figure class="rv d3 frameline" style="left:922.67px;top:536px;width:292px;height:216px"><img src="a/vf15.jpg" alt="Tea poured at a low table" style="object-position:50% 50%"></figure>
-  <dl class="strip rv" style="top:840px">
+  <dl class="strip rv" style="top:848px">
     <div><dt data-ru="Тип">Type</dt><dd data-ru="Самостоятельный UX/UI-концепт">Self-initiated UX/UI concept</dd></div>
     <div><dt data-ru="Основа">Origin</dt><dd data-ru="Коммерческая памятка, 2024">Commercial guide, 2024</dd></div>
     <div><dt data-ru="Роль">Role</dt><dd data-ru="Исследование, UX, UI, дизайн-система">Research, UX, UI, design system</dd></div>
