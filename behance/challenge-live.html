@@ -55,4 +55,4 @@ const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.e
 function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
 addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});
 try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
-</script></body></html>
+</script><script src="nolines.js"></script></body></html>

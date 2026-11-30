@@ -56,4 +56,4 @@ window.__render=render;
 const q=new URLSearchParams(location.search);
 if(q.has('t')) render(parseFloat(q.get('t')));
 else { let s=performance.now(); (function k(n){ let t=(n-s)/1000; if(t>LOOP+0.6){s=n;t=0;} render(t); requestAnimationFrame(k);})(s); }
-</script></body></html>
+</script><script src="nolines.js"></script></body></html>

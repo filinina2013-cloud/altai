@@ -59,4 +59,4 @@ document.fonts.ready.then(()=>{init();const h=location.hash;
  const mf=h.match(/f=([\d.]+)/),mt=h.match(/t=([\d.]+)/);
  if(mf){place(+mf[1],1)}else if(mt){setT(+mt[1])}else if(/final/.test(h)){setT(END)}
  else{let st=null;const go=n=>{if(st===null)st=n;const t=((n-st)/1000)%(END+1.5);setT(Math.min(t,END));requestAnimationFrame(go)};requestAnimationFrame(go)}});
-</script></body></html>
+</script><script src="nolines.js"></script></body></html>

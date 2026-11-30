@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Art direction</title><style>@font-face{font-family:OS;src:url(a/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:OS;src:url(a/old-standard-tt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-latin-400-italic.woff2);unicode-range:U+0000-024F,U+2010-2027}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF,U+20BD}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}
+@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+
+/* tokens: surface/page #F3F1EC · surface/raised #FFFFFF · text/primary #242B2D · text/secondary #4F5557 · text/tertiary #5E6466 · text/warm #8F4A1C · border/default #D2CEC5 · border/strong #B9B4AA · map/route #C08C69 · action/primary/bg #29495C */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#f3f1ec}
+body{width:1400px;color:#242b2d;font-family:RF;-webkit-font-smoothing:antialiased}
+.wrap{padding:48px 80px 120px}
+.run{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
+.run i{font:italic 400 18px/16px OS,serif;letter-spacing:0;text-transform:none;margin-right:8px}
+.top{display:grid;grid-template-columns:713.33px 1fr 292px;margin-top:48px}
+h2{font:400 64px/72px OS,serif;font-weight:400;letter-spacing:-.01em}
+h2 em{color:#8f4a1c}
+.intro{grid-column:3;padding-top:16px;font:400 18px/28px RF;color:#4f5557}
+.pr{display:grid;grid-template-columns:397.33px 1fr 713.33px;margin-top:120px;padding-top:0}
+.pr .no{font:italic 400 24px/32px OS,serif;color:#8f4a1c}
+.pr h3{margin-top:8px;font:400 32px/40px OS,serif;font-weight:400}
+.pr .tx{margin-top:16px;font:400 18px/28px RF;color:#4f5557}
+.vis{grid-column:3}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
+.sw .c{height:120px;box-shadow:inset 0 0 0 1px #d2cec5}
+.sw b{display:block;margin-top:16px;font:600 16px/24px RF}
+.sw span{display:block;font:400 14px/20px RF;color:#4f5557}
+.sw small{display:block;margin-top:4px;font:400 12px/16px RF;letter-spacing:.02em;color:#5e6466}
+.proof{display:grid;grid-template-columns:300.9px 388.4px;column-gap:24px;margin-top:48px;align-items:start}
+.proof img{display:block;width:100%}
+.stack img+img{margin-top:16px}
+.cap{margin-top:12px;font:400 14px/20px RF;color:#5e6466}
+.ph{display:grid;grid-template-columns:414px 275.33px;column-gap:24px}
+.ph img{display:block;width:100%;height:360px;object-fit:cover}
+.spec{padding-top:0}
+.spec .os{font:400 72px/80px OS,serif;letter-spacing:-.01em}
+.spec .os em{color:#8f4a1c}
+.spec .rf{margin-top:32px;padding-top:24px;border-top:1px solid #d2cec5;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.spec .rf p{font:400 18px/28px RF;color:#4f5557}
+.spec .rf .lbl{font:500 12px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
+.spec .rf .big{font:500 24px/32px RF;color:#242b2d}
+.spec img{display:block;width:100%;margin-top:32px}
+</style></head><body><div class="wrap">
+<div class="run"><span><i>03</i>Design</span><span>Art direction</span></div>
+<div class="top"><h2>Three principles,<br><em>one visual language.</em></h2><p class="intro">Rooted in the original 2024 concept, ALTAI’s visual language brings together two temperatures, atmospheric photography and editorial restraint.</p></div>
+
+<section class="pr"><div><p class="no">01</p><h3>Two temperatures</h3><p class="tx">Warm tones guide the route. Cool blue highlights choices and actions. Neutral surfaces let both breathe.</p></div>
+<div class="vis"><div class="sw">
+<div><div class="c" style="background:#c08c69"></div><b>Warm accent</b><span>Route and map points</span><small>map/route · #C08C69</small></div>
+<div><div class="c" style="background:#29495c"></div><b>Cool accent</b><span>Primary actions and selected states</span><small>action/primary/bg · #29495C</small></div>
+<div><div class="c" style="background:#f3f1ec"></div><b>Neutral surface</b><span>Content and visual balance</span><small>surface/page · #F3F1EC</small></div>
+</div>
+<div class="proof"><div><img src="a/ad4/ui-map-sq.jpg" alt="Live site: map with the route and the meeting point"><p class="cap">Live site · Map</p></div>
+<div class="stack"><img src="a/ad4/ui-form-option.jpg" alt="Live site: booking form, room options"><img src="a/ad4/ui-form-total.jpg" alt="Live site: booking form, total and request button"><p class="cap">Live site · Booking form</p></div></div></div></section>
+
+<section class="pr"><div><p class="no">02</p><h3>Photographic atmosphere</h3><p class="tx">Muted colours, natural textures and generous imagery let the landscape set the mood.</p></div>
+<div class="vis"><div class="ph"><img src="a/ad4/outside-river.jpg" alt="Snowy river and a gazebo by the base"><img src="a/ad4/window-mug.jpg" alt="A mug by a frosted window"></div><p class="cap">Live site · Film &amp; photos</p></div></section>
+
+<section class="pr"><div><p class="no">03</p><h3>Editorial calm</h3><p class="tx">Old Standard TT sets the emotional tone. Roboto Flex keeps the interface clear and functional.</p></div>
+<div class="vis spec"><p class="os">Холод снаружи.<br><em>Тепло внутри</em></p><p class="cap">Old Standard TT · Regular and Italic · headings</p>
+
+<img src="a/ad4/ui-map-list.jpg" alt="Live site: route list set in Roboto Flex"><p class="cap">Roboto Flex · labels, body, routes · Live site, map section</p></div></section>
+</div>
+<script>if(location.search.includes("grid"))document.body.classList.add("grid")</script><script src="nolines.js"></script></body></html>
