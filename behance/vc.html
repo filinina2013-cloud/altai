@@ -77,6 +77,10 @@ body{width:1400px;font-family:RF;-webkit-font-smoothing:antialiased}
 .fc .fn{position:absolute;left:24px;bottom:18px;right:24px;display:flex;justify-content:space-between;align-items:baseline;font:600 15px/20px RF}
 .fc .fn small{font:400 13px/18px RF;color:#5e6466}
 
+.walk{position:relative;margin:0 80px;height:860px}
+.wd{position:absolute;left:0;top:0;width:1100px;height:687.5px;border-radius:8px;overflow:hidden;box-shadow:0 32px 96px rgba(13,17,18,.7)}
+.wm{position:absolute;right:0;top:180px;width:300px;height:649px;border-radius:14px;overflow:hidden;box-shadow:0 32px 80px rgba(13,17,18,.8)}
+.walk video{display:block;width:100%;height:100%;object-fit:cover}
 .page{margin:0 80px;border-radius:8px;overflow:hidden;box-shadow:0 32px 96px rgba(13,17,18,.7)}.page img{display:block;width:100%}
 .pcap{margin:16px 80px 0;font:400 14px/20px RF;color:#a8aead}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -92,8 +96,11 @@ body{width:1400px;font-family:RF;-webkit-font-smoothing:antialiased}
  </div></div>
  <p class="note" style="left:80px;top:800px;width:818px" data-ru="После теста: двое из шести неверно поняли длительность, поэтому даты и длительность перенесены на первый экран.">After testing: two of six misread the trip length, so dates and duration moved to the first screen.</p>
 </div></section><section class="sc dark" id="sAP" style="padding-top:0">
-<div class="page"><img loading="lazy" src="a/ks/full/d-full-1.jpg" alt="ALTAI landing page, desktop 1440 px, part 1 of 4"><img loading="lazy" src="a/ks/full/d-full-2.jpg" alt="ALTAI landing page, desktop 1440 px, part 2 of 4"><img loading="lazy" src="a/ks/full/d-full-3.jpg" alt="ALTAI landing page, desktop 1440 px, part 3 of 4"><img loading="lazy" src="a/ks/full/d-full-4.jpg" alt="ALTAI landing page, desktop 1440 px, part 4 of 4"></div>
-<p class="pcap" data-ru="Вся страница на 1440 px: первый экран, лента фото, команда, поездка, программа, маршрут, проживание, вопросы и заявка.">The whole page at 1440 px: first screen, photo reel, team, trip, programme, route, stay, questions and the request form.</p>
+<div class="walk">
+ <div class="wd"><video id="wD" src="a/vc/walk-desktop.mp4" poster="a/vc/walk-desktop.jpg" muted playsinline preload="metadata" aria-label="Walkthrough of the ALTAI landing page on desktop, 1440 px"></video></div>
+ <div class="wm"><video id="wM" src="a/vc/walk-mobile.mp4" poster="a/vc/walk-mobile.jpg" muted playsinline preload="metadata" aria-label="Walkthrough of the ALTAI landing page on a phone, 390 px"></video></div>
+</div>
+<p class="pcap" data-ru="Живой сайт, записанный как есть: вся страница на 1440 px и на телефоне 390 px — лента, команда, поездка, программа, маршрут, проживание, вопросы, заявка и памятка участника.">Live site, recorded as is: the whole page at 1440 px and on a 390 px phone — reel, team, trip, programme, route, stay, questions, request form and the participant guide.</p>
 </section><section class="sc light" id="sB" data-dur="11.6">
 <div class="sh"><p class="no" data-ru="02">02</p><h3 data-ru="Программа">Programme</h3><p class="d" data-ru="Пять глав-дней. Каждая открывается отдельно: дорога, прогулки, занятия по желанию и свободное время.">Five day chapters. Each opens on its own: road time, walks, optional sessions and free time.</p></div>
 <div class="stage" style="height:560px">
@@ -178,6 +185,8 @@ document.querySelectorAll('.sc[data-dur]').forEach(sc=>{const f=S[sc.id],D=+sc.d
     let t0=null;const tick=ts=>{if(t0===null)t0=ts;const t=Math.min((ts-t0)/1000,D);f(t);if(t<D)requestAnimationFrame(tick)};requestAnimationFrame(tick)}})},{threshold:.45});
   io.observe(sc)});
 window.S=S;
+['wD','wM'].forEach(id=>{const v=document.getElementById(id);if(reduce||window.__frame)return;
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v)});
 const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
 addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
