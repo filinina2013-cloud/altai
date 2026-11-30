@@ -367,6 +367,11 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
   <iframe src="vd-d04.html?v=11301030" title="Art direction: three principles, one visual language" scrolling="no" style="display:block;width:1400px;height:2274px;border:0"></iframe>
 </section>
 
+<!-- 03 · The interface in use — scenes A–F (30 Nov); each scene plays once in view, holds its final frame -->
+<section class="spread" id="interface" aria-label="The interface in use" style="background:#0d1112">
+  <iframe src="vc.html?v=11301110" title="The interface in use" scrolling="no" style="position:static;display:block;width:1400px;height:21041px;border:0"></iframe>
+</section>
+
 </main>
 
 <script>
@@ -386,7 +391,7 @@ function setLang(l){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
   iaLabels.forEach(x=>{x.el.querySelector('span').textContent=l==='ru'?x.ru:x.en});
   if(window.__iaWire)window.__iaWire();
-  document.querySelectorAll('#challenge iframe,#jobs iframe,#competitive iframe,#decisions iframe,#cjm iframe,#interviews iframe,#insights iframe,#explore iframe').forEach(f=>{try{f.contentWindow.postMessage(l,'*')}catch(e){}});try{localStorage.setItem('altai-case-lang',l)}catch(e){}
+  document.querySelectorAll('#challenge iframe,#jobs iframe,#competitive iframe,#decisions iframe,#cjm iframe,#interviews iframe,#insights iframe,#explore iframe,#interface iframe').forEach(f=>{try{f.contentWindow.postMessage(l,'*')}catch(e){}});try{localStorage.setItem('altai-case-lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
