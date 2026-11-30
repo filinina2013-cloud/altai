@@ -375,6 +375,10 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
 </section>
 
 <!-- 03 · Design system — the live site's own CSS and component markup, with states (30 Nov) -->
+<!-- S17b · Edge states: 404, 500, thank-you (30 Nov) -->
+<section class="spread" id="states" aria-label="Edge states" style="background:#f3f1ec">
+  <iframe src="states.html?v=11301630" title="Edge states: 404, 500 and thank-you pages" scrolling="no" style="position:static;display:block;width:1400px;height:1209px;border:0"></iframe>
+</section>
 <section class="spread" id="design-system" aria-label="Design system" style="background:#f3f1ec">
   <iframe src="ds/ds.html?v=11301310" title="Design system" scrolling="no" style="position:static;display:block;width:1400px;height:5221px;border:0"></iframe>
 </section>
@@ -403,7 +407,7 @@ function setLang(l){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
   iaLabels.forEach(x=>{x.el.querySelector('span').textContent=l==='ru'?x.ru:x.en});
   if(window.__iaWire)window.__iaWire();
-  document.querySelectorAll('#challenge iframe,#jobs iframe,#competitive iframe,#decisions iframe,#cjm iframe,#interviews iframe,#insights iframe,#explore iframe,#interface iframe,#design-system iframe,#final iframe').forEach(f=>{try{f.contentWindow.postMessage(l,'*')}catch(e){}});try{localStorage.setItem('altai-case-lang',l)}catch(e){}
+  document.querySelectorAll('#challenge iframe,#jobs iframe,#competitive iframe,#decisions iframe,#cjm iframe,#interviews iframe,#insights iframe,#explore iframe,#interface iframe,#states iframe,#design-system iframe,#final iframe').forEach(f=>{try{f.contentWindow.postMessage(l,'*')}catch(e){}});try{localStorage.setItem('altai-case-lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
