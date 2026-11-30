@@ -767,7 +767,7 @@
       const t0 = performance.now(), dur = 700;
       priceBox.classList.add('is-counting');
       const step = now => {
-        const t = Math.min(1, (now - t0) / dur);
+        const t = Math.max(0, Math.min(1, (now - t0) / dur)); // rAF time can be earlier than t0
         const e = 1 - Math.pow(1 - t, 3); // easeOutCubic
         shown = from + (to - from) * e;
         priceEl.textContent = fmt(Math.round(shown / 100) * 100);
