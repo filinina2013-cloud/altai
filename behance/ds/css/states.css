@@ -1,0 +1,53 @@
+.skip-link.is-focus{ top: 16px; }
+.is-focus{ outline: var(--border-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+.on-dark .is-focus{ outline-color: var(--color-focus-ring-on-inverse); }
+.on-media .is-focus{ outline-color: var(--color-focus-ring-on-media); box-shadow: 0 0 0 5px var(--color-focus-halo-on-media); }
+.btn--primary.is-hover{ background: var(--color-action-primary-bg-hover); border-color: var(--color-action-primary-bg-hover); }
+.btn--secondary.is-hover{ background: var(--color-action-secondary-text); color: var(--color-action-primary-text); }
+.btn--on-dark.is-hover{ background: var(--color-text-on-inverse); color: var(--color-text-primary); }
+.text-link.is-hover{ color: var(--color-text-link-hover); }
+.text-link--on-media.is-hover{ color: var(--color-text-on-media-muted); }
+.glass-btn.is-hover{ background: var(--glass-bg-hover); }
+.segment__item.is-hover{ color: var(--color-text-on-inverse); }
+.round-toggle.is-hover{ background: var(--color-text-primary); color: var(--color-surface-page); }
+.header .is-focus{ outline-color: var(--color-focus-ring-on-inverse); }
+.team-card.is-open .team-card__front, .team-card.is-focus .team-card__front{ opacity: 0; }
+.team-card.is-open .team-card__back, .team-card.is-focus .team-card__back{ opacity: 1; pointer-events: auto; }
+.team-card.is-focus{ outline: 3px solid var(--color-state-focus-ring, #29495c); outline-offset: -3px; }
+.legend__btn.is-hover .legend__title{ color: var(--color-text-link); }
+.map-point.is-hover .marker{ transform: scale(1.12); }
+.place-stack:not(.is-swapping).is-hover .place-card--back, .place-card--back.is-focus{ transform: translateY(-8px) rotate(-5deg); }
+.gallery__nav.is-hover{ background: var(--glass-bg-hover); }
+.faq-item__q.is-hover span{ color: var(--color-text-link); }
+.contact-group__lines a.is-hover{ text-decoration: underline; }
+.field__input.is-focus{ outline: var(--border-focus) solid var(--color-focus-ring); outline-offset: 0; }
+.radio-card:has(input.is-focus){ outline: var(--border-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+.checkbox-row input.is-focus + .checkbox{ outline: var(--border-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+.modal__panel.is-focus{ outline: none; }
+.icon-btn.is-hover{ background: var(--color-surface-subtle); }
+.mosaic__close.is-hover{ background: rgba(13, 17, 18, 0.65); }
+.day-nav.is-hover b{ color: var(--color-text-link); }
+.day-card__photo.is-hover .walk-load, .mosaic > .ph.is-hover .walk-load,
+  .day-card.is-focus .day-card__photo .walk-load{ opacity: 1; transform: none; transition-duration: 700ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 60ms; }
+.day-card__photo.is-hover::after, .day-card.is-focus .day-card__photo::after{ opacity: 1; }
+.header__nav:has(a.is-hover) a:not(.is-hover),
+  .footer__col:has(a.is-hover) a:not(.is-hover),
+  .footer__docs:has(a.is-hover) a:not(.is-hover){ opacity: 0.4; }
+.stepper__btn.is-hover:not(:disabled){ background: var(--color-surface-subtle); }
+.hero__program--framed.is-hover{ background: rgba(243, 241, 236, 0.12); color: var(--color-text-on-media); }
+a.team-card__contact.is-hover{ color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+a.team-card__contact.is-focus{ outline: 3px solid var(--color-state-focus-ring, #29495c); outline-offset: 2px; }
+/* карточка не закрывается, пока фокус с клавиатуры на ссылке внутри неё */
+  .team-card:has(a.is-focus) .team-card__front{ opacity: 0; }
+.team-card:has(a.is-focus) .team-card__back{ opacity: 1; pointer-events: auto; }
+.team-card.is-open .team-card__front, .team-card.is-focus .team-card__front{ opacity: 1; }
+.price-tip__btn.is-hover, .price-tip.is-focus .price-tip__btn{ color: var(--color-text-primary); }
+.price-tip__btn.is-focus{ outline: 3px solid var(--color-state-focus-ring, #29495c); outline-offset: -6px; }
+/* мостик, чтобы подсказка не закрывалась по пути курсора */
+  .price-tip.is-hover .price-tip__pop, .price-tip.is-focus .price-tip__pop{ opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.tip__btn.is-hover, .tip.is-open .tip__btn, .tip.is-focus .tip__btn{ color: var(--color-text-primary); }
+.tip__btn.is-focus{ outline: 3px solid var(--color-state-focus-ring, #29495c); outline-offset: -10px; }
+.tip.is-hover .tip__pop, .tip.is-focus .tip__pop{ opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.day-card:has(.tip.is-open, .tip.is-hover, .tip.is-focus){ z-index: 3; }
+/* Поле в фокусе — рамка 1,5 px (вместо 3) */
+.field__input.is-focus, .field__input.is-focus{ outline: none; border-color: var(--color-focus-ring); box-shadow: 0 0 0 0.5px var(--color-focus-ring); }

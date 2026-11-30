@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Design system</title>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/sections.css"><link rel="stylesheet" href="css/states.css">
+<style>
+/* case sheet layout — uses the site tokens only */
+html,body{background:var(--color-surface-page);scroll-behavior:auto}
+body{width:1400px;margin:0;overflow:hidden}
+.sheet{position:relative;padding:48px 80px 160px}
+.run{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary)}
+.run i{font:italic 400 18px/16px var(--font-serif);letter-spacing:0;text-transform:none;margin-right:8px}
+.top{display:grid;grid-template-columns:818.67px 1fr 292px;margin-top:48px}
+.top h2{margin:0;font:400 64px/72px var(--font-serif);letter-spacing:-.01em}
+.top h2 em{color:var(--color-text-warm)}
+.top .intro{grid-column:3;margin:16px 0 0;font:400 18px/28px var(--font-sans);color:var(--color-text-secondary)}
+.blk{margin-top:160px}
+.bh2{display:grid;grid-template-columns:292px 1fr;column-gap:24px;align-items:baseline;margin-bottom:48px}
+.bh2 .no{font:italic 400 32px/40px var(--font-serif);color:var(--color-text-warm);margin:0}
+.bh2 h3{margin:0;font:400 40px/48px var(--font-serif)}
+.band{display:grid;grid-template-columns:397.33px 1fr 160px;column-gap:24px;align-items:center;height:72px;padding:0 24px;transform-origin:0 50%}
+.band .bn{font:600 15px/20px var(--font-sans)}
+.band .br{font:400 15px/20px var(--font-sans);opacity:.8}
+.band .bh{font:500 14px/20px var(--font-sans);letter-spacing:.06em;text-align:right}
+.tr{display:grid;grid-template-columns:292px 1fr;column-gap:24px;align-items:baseline;padding:20px 0}
+.tr+.tr{margin-top:8px}
+.tm{margin:0;display:flex;flex-direction:column;gap:4px;font:400 14px/20px var(--font-sans);color:var(--color-text-tertiary)}
+.tm b{font-weight:600;color:var(--color-text-primary)}
+.tr p:not(.tm){margin:0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,81.33px);column-gap:24px;row-gap:24px}
+.tile{background:var(--color-surface-raised);border-radius:4px;padding:28px 28px 24px;display:flex;flex-direction:column}
+.tile.dk{background:var(--color-surface-night);color:var(--color-text-on-inverse)}
+.tile.md{background:url(../a/vc/hero-poster.jpg) center/cover;color:var(--color-text-on-media)}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.th{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 28px;font:600 15px/20px var(--font-sans)}
+.th small{font:400 13px/18px var(--font-sans);color:var(--color-text-tertiary)}
+.dk .th small,.md .th small{color:var(--color-text-on-inverse-muted)}
+.tb{display:flex;gap:32px;align-items:flex-start;flex-wrap:nowrap}
+.st{display:flex;flex-direction:column;gap:12px;min-width:0}
+.st.w{flex:1}
+.sl{margin:0;font:400 13px/18px var(--font-sans);color:var(--color-text-tertiary)}
+.dk .sl,.md .sl{color:var(--color-text-on-inverse-muted)}
+.sv .field{margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.dayw{width:100%}
+.dayw .day-card{opacity:1!important;transform:none!important;max-width:none;width:100%;border:0!important}
+.tile,.band,.tr{will-change:transform,opacity}
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path>
+  <path d="M19 12H5"></path></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path>
+  <path d="m12 5 7 7-7 7"></path></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path>
+  <path d="M8 10h8"></path>
+  <path d="M8 18h8"></path>
+  <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"></path>
+  <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"></path>
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"></path>
+  <path d="M12 4v6"></path>
+  <path d="M2 18h20"></path></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"></path>
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"></path>
+  <path d="M15 6v6"></path>
+  <path d="M2 12h19.6"></path>
+  <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+  <circle cx="7" cy="18" r="2"></circle>
+  <path d="M9 18h5"></path>
+  <circle cx="16" cy="18" r="2"></circle></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-chevrons-left" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"></path>
+  <path d="m18 17-5-5 5-5"></path></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <line x1="12" x2="12" y1="8" y2="12"></line>
+  <line x1="12" x2="12.01" y1="16" y2="16"></line></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <path d="m16 9-5.5 5.5L8 12"></path></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <path d="M12 6v6l4 2"></path></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+  <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+  <path d="M10 9H8"></path>
+  <path d="M16 13H8"></path>
+  <path d="M16 17H8"></path></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path>
+  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path>
+  <path d="M16 17h4"></path>
+  <path d="M4 13h4"></path></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <path d="M12 16v-4"></path>
+  <path d="M12 8h.01"></path></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+  <rect x="2" y="4" width="20" height="16" rx="2"></rect></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"></path>
+  <path d="M4 12h16"></path>
+  <path d="M4 19h16"></path></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6"></path>
+  <path d="m5.1 8-2.9-.8"></path>
+  <path d="m6 12-1.9 2"></path>
+  <path d="M7.2 2.2 8 5.1"></path>
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path>
+  <path d="M2 6h4"></path>
+  <path d="M2 10h4"></path>
+  <path d="M2 14h4"></path>
+  <path d="M2 18h4"></path>
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"></rect>
+  <rect x="5" y="3" width="5" height="18" rx="1"></rect></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"></path>
+  <path d="M12 5v14"></path></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"></path>
+  <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+  <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"></path>
+  <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"></path>
+  <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+  <path d="m21.854 2.147-10.94 10.939"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+  <path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+  <path d="M20 2v4"></path>
+  <path d="M22 4h-4"></path>
+  <circle cx="4" cy="20" r="2"></circle></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle>
+  <path d="M12 2v2"></path>
+  <path d="M12 20v2"></path>
+  <path d="m4.93 4.93 1.41 1.41"></path>
+  <path d="m17.66 17.66 1.41 1.41"></path>
+  <path d="M2 12h2"></path>
+  <path d="M20 12h2"></path>
+  <path d="m6.34 17.66-1.41 1.41"></path>
+  <path d="m19.07 4.93-1.41 1.41"></path></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+  <path d="M12 9v4"></path>
+  <path d="M12 17h.01"></path></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+  <path d="M7 2v20"></path>
+  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"></path>
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"></path>
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"></path></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path>
+  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path>
+  <path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path>
+  <path d="m6 6 12 12"></path></symbol></svg><div class="sheet">
+<div class="run"><span><i>03</i><span data-ru="Дизайн">Design</span></span><span data-ru="Дизайн-система">Design system</span></div>
+<div class="top"><h2 data-ru="Одна система,<br><em>две температуры.</em>">One system,<br><em>two temperatures.</em></h2>
+<p class="intro" data-ru="Всё ниже — код живого сайта: те же токены, классы шрифтов и компоненты, показанные с состояниями.">Everything below is the live site’s own code: the same tokens, type classes and components, shown with their states.</p></div>
+<section class="blk" id="col"><div class="bh2"><p class="no">01</p><h3 data-ru="Роли цвета">Colour roles</h3></div><div class="band" style="background:#F3F1EC;color:#242B2D"><span class="bn">surface/page</span><span class="br" data-ru="Фон страницы">Page background</span><span class="bh">#F3F1EC</span></div><div class="band" style="background:#FFFFFF;color:#242B2D"><span class="bn">surface/raised</span><span class="br" data-ru="Карточки, поля, памятка">Cards, fields, guide</span><span class="bh">#FFFFFF</span></div><div class="band" style="background:#F3E6D6;color:#242B2D"><span class="bn">surface/warm</span><span class="br" data-ru="Тёплые пометки, даты в заявке">Warm notes, booking dates</span><span class="bh">#F3E6D6</span></div><div class="band" style="background:#C08C69;color:#242B2D"><span class="bn">map/route</span><span class="br" data-ru="Маршрут и точки на карте">Route and map points</span><span class="bh">#C08C69</span></div><div class="band" style="background:#8F4A1C;color:#F3F1EC"><span class="bn">text/warm</span><span class="br" data-ru="Курсивные акценты">Italic accents, links in copy</span><span class="bh">#8F4A1C</span></div><div class="band" style="background:#29495C;color:#F3F1EC"><span class="bn">action/primary</span><span class="br" data-ru="Кнопки, выбранные состояния">Buttons, selected states</span><span class="bh">#29495C</span></div><div class="band" style="background:#242B2D;color:#F3F1EC"><span class="bn">text/primary · surface/inverse</span><span class="br" data-ru="Текст, шапка, уведомления">Text, header, toasts</span><span class="bh">#242B2D</span></div><div class="band" style="background:#0D1112;color:#E9E7E2"><span class="bn">surface/night</span><span class="br" data-ru="Видео, лента, фон заявки">Film, reel, booking backdrop</span><span class="bh">#0D1112</span></div></section>
+<section class="blk" id="typ"><div class="bh2"><p class="no">02</p><h3 data-ru="Шкала шрифтов">Type scale</h3></div><div class="tr"><p class="tm"><b>.t-display</b><span>Old Standard TT 132/132</span></p><p class="t-display">Холод снаружи.</p></div><div class="tr"><p class="tm"><b>.t-section</b><span>Old Standard TT 72/72</span></p><p class="t-section">Пять дней на Алтае</p></div><div class="tr"><p class="tm"><b>.t-lead</b><span>Old Standard TT Italic 34/39</span></p><p class="t-lead">Каждый день — своя глава.</p></div><div class="tr"><p class="tm"><b>.t-question</b><span>Old Standard TT 30/38</span></p><p class="t-question">Как устроены дни на базе</p></div><div class="tr"><p class="tm"><b>.t-h2</b><span>Roboto Flex 600 24/31</span></p><p class="t-h2">Встреча и дорога</p></div><div class="tr"><p class="tm"><b>.t-body-lg</b><span>Roboto Flex 20/27</span></p><p class="t-body-lg">Спокойная зимняя поездка на Алтай</p></div><div class="tr"><p class="tm"><b>.t-body</b><span>Roboto Flex 17/26</span></p><p class="t-body">Пять дней зимой в горах Алтая. Живём на одной базе у реки Катунь.</p></div><div class="tr"><p class="tm"><b>.t-label</b><span>Roboto Flex 600 14 · caps</span></p><p class="t-label">Оставить заявку</p></div></section>
+<section class="blk" id="cmp"><div class="bh2"><p class="no">03</p><h3 data-ru="Компоненты и состояния">Components and states</h3></div><div class="grid"><div class="tile c8" id="k1"><p class="th"><span data-ru="Основная кнопка">Primary button</span><small>action/primary · bg-hover</small></p><div class="tb"><div class="st "><div class="sv"><button class="btn btn--primary" type="button">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="sl">default</p></div><div class="st "><div class="sv"><button class="btn is-hover btn--primary" type="button">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="sl">hover</p></div><div class="st "><div class="sv"><button class="btn is-focus btn--primary" type="button">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="sl">focus</p></div></div></div><div class="tile c4" id="k4"><p class="th"><span data-ru="Теги">Tags</span><small>required · optional · load</small></p><div class="tb"><div class="st "><div class="sv"><div class="tags"><span class="tag tag--required">Для&nbsp;всех</span><span class="tag tag--optional">По&nbsp;желанию</span><span class="tag tag--load">Без&nbsp;прогулки</span></div></div><p class="sl">load and choice</p></div></div></div><div class="tile dk on-dark c6" id="k3"><p class="th"><span data-ru="На видео">On the film</span><small>on-dark · glass</small></p><div class="tb"><div class="st "><div class="sv"><button class="btn btn--on-dark" type="button">
+    Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+  </button></div><p class="sl">default</p></div><div class="st "><div class="sv"><button class="btn is-hover btn--on-dark" type="button">
+    Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+  </button></div><p class="sl">hover</p></div><div class="st "><div class="sv"><button class="glass glass-btn" type="button" aria-pressed="false">
+          <svg class="icon icon--14" aria-hidden="true"><use href="#i-pause"></use></svg>
+          <span>Пауза</span>
+        </button></div><p class="sl">video control</p></div></div></div><div class="tile c6" id="k2"><p class="th"><span data-ru="Вторичная">Secondary</span><small>border action/primary</small></p><div class="tb"><div class="st "><div class="sv"><button class="btn btn--secondary" type="button">Только обязательные</button></div><p class="sl">default</p></div><div class="st "><div class="sv"><button class="btn is-hover btn--secondary" type="button">Только обязательные</button></div><p class="sl">hover</p></div></div></div><div class="tile md on-media c6" id="k5"><p class="th"><span data-ru="Снаружи / внутри">Outside / inside</span><small>segment · aria-pressed</small></p><div class="tb"><div class="st "><div class="sv"><div class="glass segment" role="group" aria-label="Что показать в кадре">
+            <button class="segment__item" type="button" aria-pressed="true" data-value="outside">Снаружи</button>
+            <button class="segment__item" type="button" aria-pressed="false" data-value="inside">Внутри</button>
+          </div></div><p class="sl">outside</p></div><div class="st "><div class="sv"><div class="glass segment" role="group" aria-label="Что показать в кадре">
+            <button class="segment__item" type="button" aria-pressed="false" data-value="outside">Снаружи</button>
+            <button class="segment__item" type="button" aria-pressed="true" data-value="inside">Внутри</button>
+          </div></div><p class="sl">inside</p></div></div></div><div class="tile c6" id="k6"><p class="th"><span data-ru="Счётчик и итог">Stepper and total</span><small>recounts 72 000 → 144 000</small></p><div class="tb"><div class="st w"><div class="sv"><div class="stepper" role="group">
+        <button class="stepper__btn" type="button" aria-label="Меньше на одного" disabled=""><svg class="icon icon--20" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+        <output class="stepper__value" aria-live="polite">1 человек</output>
+        <button class="stepper__btn" type="button" aria-label="Больше на одного"><svg class="icon icon--20" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+      </div></div><p class="sl">guests</p></div><div class="st w"><div class="sv"><div class="form-price" aria-live="polite">
+        <span class="form-price__label"><span>Итого за одного</span><small>72&nbsp;000 ₽ за человека</small></span>
+        <span class="form-price__value"><span>72&nbsp;000</span> ₽</span>
+      </div></div><p class="sl">total</p></div></div></div><div class="tile c12" id="k7"><p class="th"><span data-ru="Поля">Fields</span><small>border/field · state/focus-ring · border/error</small></p><div class="tb"><div class="st w"><div class="sv"><div class="field">
+      <label class="field__label">Имя*</label>
+      <input class="field__input" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required="">
+      <p class="field__error" hidden=""><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"></use></svg>Укажите имя</p>
+    </div></div><p class="sl">default</p></div><div class="st w"><div class="sv"><div class="field">
+      <label class="field__label">Имя*</label>
+      <input class="field__input is-focus" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required="">
+      <p class="field__error" hidden=""><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"></use></svg>Укажите имя</p>
+    </div></div><p class="sl">focus</p></div><div class="st w"><div class="sv"><div class="field is-error">
+      <label class="field__label">Имя*</label>
+      <input class="field__input" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required="" aria-invalid="true">
+      <p class="field__error"><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"></use></svg>Укажите имя</p>
+    </div></div><p class="sl">error</p></div></div></div><div class="tile c8" id="k8"><p class="th"><span data-ru="Выбор">Choice</span><small>radio-card · checkbox</small></p><div class="tb"><div class="st w"><div class="sv"><div class="radio-cards radio-cards--row">
+        <label class="radio-card"><input type="radio" name="method" value="telegram" checked=""><span class="radio"></span>Telegram</label>
+        <label class="radio-card"><input type="radio" name="method" value="phone"><span class="radio"></span>Телефон</label>
+        <label class="radio-card"><input type="radio" name="method" value="email"><span class="radio"></span>Email</label>
+      </div></div><p class="sl">contact method</p></div><div class="st w"><div class="sv"><label class="checkbox-row"><input type="checkbox" name="consent" required=""><span class="checkbox"><svg class="icon icon--16" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Даю <a href="#legal-consent">согласие на&nbsp;обработку персональных данных</a>*</span></label></div><p class="sl">consent</p></div></div></div><div class="tile c4" id="k9"><p class="th"><span data-ru="Статус формы">Form status</span><small>status-banner</small></p><div class="tb"><div class="st w"><div class="sv"><div class="status-banner" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-circle-alert"></use></svg><span>Проверьте отмеченные поля</span></div></div><p class="sl">error summary</p></div></div></div><div class="tile c6" id="k10"><p class="th"><span data-ru="Размещение">Placement</span><small>radio-card · selected border/accent</small></p><div class="tb"><div class="st w"><div class="sv"><fieldset class="field" style="min-height: 213px;">
+      <legend class="field__label">Как&nbsp;разместиться*</legend>
+      <div class="radio-cards" data-placement-options=""><label class="radio-card radio-card--rich"><input type="radio" name="placement" value="share" checked=""><span class="radio"></span><span class="radio-card__text"><span class="radio-card__title">Подселение к участнику</span><span class="radio-card__desc">Своя кровать в номере на двоих, соседа согласуем заранее</span></span></label><label class="radio-card radio-card--rich"><input type="radio" name="placement" value="single"><span class="radio"></span><span class="radio-card__text"><span class="radio-card__title">Отдельный номер</span><span class="radio-card__desc">Весь номер только для вас · 84&nbsp;000 ₽</span></span></label></div>
+      <p class="t-caption field__hint" data-placement-hint="" hidden=""></p>
+    </fieldset></div><p class="sl">room options</p></div></div></div><div class="tile c6" id="k11"><p class="th"><span data-ru="Малые кнопки">Small controls</span><small>round-toggle · icon-btn</small></p><div class="tb"><div class="st "><div class="sv"><button class="round-toggle" type="button" aria-expanded="false" aria-label="Подробнее о стоимости">
+          <svg class="icon icon--24 icon-plus" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <svg class="icon icon--24 icon-minus" aria-hidden="true"><use href="#i-minus"></use></svg>
+        </button></div><p class="sl">price details</p></div><div class="st "><div class="sv"><button class="icon-btn icon-btn--outline" type="button" aria-pressed="false" aria-label="Тёмная тема"><svg class="icon icon--24" aria-hidden="true"><use href="#i-moon"></use></svg></button></div><p class="sl">guide theme</p></div></div></div><div class="tile c12" id="k12"><p class="th"><span data-ru="Карточка дня">Day card</span><small>photo, schedule, tags, link to the chapter</small></p><div class="tb"><div class="dayw"><article class="day-card">
+      <div class="day-card__content">
+        <div class="day-card__top"><p class="t-label-sm day-card__eyebrow">День 01 / 05</p><h3 class="t-section-sm">Дорога и&nbsp;база</h3></div>
+        <ul class="day-card__meta"><li class="meta-row"><span class="meta-row__label"><span class="t-small">09:00&nbsp;· Встреча в&nbsp;аэропорту</span></span><svg class="icon " aria-hidden="true"><use href="#i-bus"></use></svg></li><li class="meta-row"><span class="meta-row__label"><span class="t-small">Знакомство в&nbsp;группе&nbsp;· 45&nbsp;мин</span><span class="tip"><button class="tip__btn" type="button" aria-label="Подробнее: Знакомство в&nbsp;группе&nbsp;· 45&nbsp;мин" aria-describedby="tip-1-1" aria-expanded="false"><svg class="icon icon--16" aria-hidden="true"><use href="#i-info"></use></svg></button><span class="tip__pop" role="tooltip">Вечером у&nbsp;печки знакомимся: каждый рассказывает о&nbsp;себе столько, сколько хочет, можно назвать только имя. Так в&nbsp;следующие дни проще общаться. Готовить ничего не&nbsp;нужно.</span></span></span><svg class="icon " aria-hidden="true"><use href="#i-notebook-pen"></use></svg></li><li class="meta-row"><span class="meta-row__label"><span class="t-small">Инструктаж по&nbsp;безопасности</span></span><span class="tag tag--required">Для&nbsp;всех</span></li><li class="meta-row"><span class="meta-row__label"><span class="t-small">Нагрузка</span></span><span class="tag tag--load">Без&nbsp;прогулки</span></li></ul>
+        <button class="btn btn--secondary btn--split" type="button">Расписание дня <svg class="icon " aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </div>
+      <div class="day-card__photo ph"><img src="assets/img/day-1.jpg" alt="Дорога через заснеженный лес, вид сверху" loading="lazy" onerror="__imgFail(this)"></div>
+    </article></div></div></div></div></section>
+</div>
+<script>
+const cl=v=>Math.max(0,Math.min(1,v)),eo=p=>1-Math.pow(1-p,3);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(els,from,step,dur,fn){const t0=performance.now();const f=n=>{const t=(n-t0)/1000;let done=true;els.forEach((e,i)=>{const p=cl((t-from-i*step)/dur);if(p<1)done=false;fn(e,eo(p))});if(!done)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const groups=[['#col',[...document.querySelectorAll('.band')],(e,p)=>{e.style.transform='scaleX('+(0.04+.96*p)+')';e.style.opacity=Math.min(1,p*3)},.09,.9],
+ ['#typ',[...document.querySelectorAll('.tr')],(e,p)=>{e.style.transform='translateY('+(24*(1-p))+'px)';e.style.opacity=p},.12,.8],
+ ['#cmp',[...document.querySelectorAll('.tile')],(e,p)=>{e.style.transform='translateY('+(32*(1-p))+'px)';e.style.opacity=p},.1,.8]];
+groups.forEach(([s,els,fn,step,dur])=>{if(reduce)return;els.forEach(e=>fn(e,0));const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play(els,0,step,dur,fn)}},{threshold:.2});io.observe(document.querySelector(s))});
+const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
+function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
+addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
+</script></body></html>
