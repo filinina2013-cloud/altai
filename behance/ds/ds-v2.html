@@ -76,7 +76,7 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 .kt{position:relative;height:328px;border-radius:4px;background:var(--color-surface-raised);padding:24px;display:flex;flex-direction:column;overflow:hidden}
 .kt.dk{background:var(--color-surface-night);color:var(--color-text-on-inverse)}
 .kt.md{color:var(--color-text-on-media)}
-.kt.md .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.kt.md .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease}
 .kt.md .bgi.in{opacity:0}
 .kt.md.st1 .bgi.in{opacity:1}
 .kt.md::before{content:"";position:absolute;inset:0;background:var(--color-overlay-night-35);z-index:1}
@@ -86,16 +86,25 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 .dk .kh small,.md .kh small{color:var(--color-text-on-inverse-subtle)}
 .ks{flex:1;display:grid;place-items:center}
 .chips{display:flex;gap:16px;margin:0;font:500 13px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase}
-.chips span{color:var(--color-text-disabled);transition:color .3s}
-.dk .chips span,.md .chips span{color:var(--color-text-on-inverse-subtle);opacity:.55;transition:opacity .3s}
+.chips span{color:var(--color-text-disabled);transition:color .8s ease}
+.dk .chips span,.md .chips span{color:var(--color-text-on-inverse-subtle);opacity:.5;transition:opacity .8s ease}
 .chips span.on{color:var(--color-text-primary)}
 .dk .chips span.on,.md .chips span.on{color:var(--color-text-on-inverse);opacity:1}
-.chips span.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px}
+
 .ks .field{width:300px;margin:0}
 .ks .stepper{width:300px}
 .tot{display:flex;flex-direction:column;align-items:center;gap:20px}
 .tot .form-price{width:300px}
 .rt{display:flex;align-items:center;gap:20px;font:400 17px/26px var(--font-sans)}
+.ks .stepper .stepper__value{flex:1}
+.kt .btn,.kt .round-toggle,.kt .field__input,.kt .segment__item,.kt .stepper__btn{transition:background-color .7s ease,color .7s ease,border-color .7s ease,box-shadow .7s ease,outline-color .7s ease,opacity .7s ease}
+.kt .btn{outline:3px solid transparent;outline-offset:2px}
+.kt .field__error{opacity:0;transition:opacity .7s ease}
+.kt .field.is-error .field__error{opacity:1}
+.kt .field__input{transition:border-color .7s ease,box-shadow .7s ease}
+@keyframes ico{from{opacity:0;transform:rotate(-90deg)}to{opacity:1;transform:none}}
+.kt .round-toggle .icon{animation:ico .7s ease}
+.pv{transition:none}
 .btn,.round-toggle,.segment__item,.stepper__btn{pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path>
@@ -200,14 +209,14 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 <section id="colour"><div class="bhd"><p class="lb" data-ru="Цвет">Colour</p><p class="lb" data-ru="Токены сайта">Site tokens</p></div>
 <h3 class="h3" data-ru="Снаружи — холод. <em>Внутри — тепло.</em>">Cold outside. <em>Warm inside.</em></h3>
 <div class="pal" id="pal">
-<div><div class="half"><img src="../a/ds2/outside.jpg" alt="The mountains outside: the cold half of the palette"><div class="strips">
+<div><div class="half"><img src="../a/ds2/pal-out.jpg" alt="Dragon’s Teeth in winter: the cold half of the palette"><div class="strips">
 <div class="sp dk" style="background:var(--color-surface-night);transition-delay:0s"><p><b>Night</b>#0D1112</p></div>
 <div class="sp dk" style="background:var(--color-text-primary);transition-delay:.08s"><p><b>Text</b>#242B2D</p></div>
 <div class="sp dk" style="background:var(--color-action-primary-bg);transition-delay:.16s"><p><b>Action</b>#29495C</p></div>
 <div class="sp lt" style="background:var(--color-border-strong);transition-delay:.24s"><p><b>Border</b>#B9B4AA</p></div>
 <div class="sp lt" style="background:var(--color-surface-page);transition-delay:.32s"><p><b>Page</b>#F3F1EC</p></div>
 </div></div><div class="cap"><p class="lb" data-ru="Снаружи">Outside</p><p class="lb" data-ru="Фон, текст, действия">Page, text, actions</p></div></div>
-<div><div class="half"><img src="../a/ds2/inside.jpg" alt="The lodge inside: the warm half of the palette"><div class="strips">
+<div><div class="half"><img src="../a/ds2/pal-in.jpg" alt="Warm wood inside the banya: the warm half of the palette"><div class="strips">
 <div class="sp lt" style="background:var(--color-surface-warm);transition-delay:.4s"><p><b>Warm</b>#F3E6D6</p></div>
 <div class="sp lt" style="background:var(--color-surface-warm-strong);transition-delay:.48s"><p><b>Warm strong</b>#EAD3BA</p></div>
 <div class="sp lt" style="background:var(--color-map-route);transition-delay:.56s"><p><b>Route</b>#C08C69</p></div>
@@ -229,7 +238,7 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 <div class="kg" id="kg">
 <div class="kt" data-k="btn"><p class="kh"><span data-ru="Основная кнопка">Primary button</span><small>action/primary</small></p>
 <div class="ks"><button class="btn btn--primary" type="button" tabindex="-1">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="chips"><span>default</span><span>hover</span><span>focus</span></p></div>
-<div class="kt md" data-k="seg"><img class="bgi" src="../a/ds2/outside.jpg" alt=""><img class="bgi in" src="../a/ds2/inside.jpg" alt=""><p class="kh"><span data-ru="Снаружи / внутри">Outside / inside</span><small>segment · glass</small></p>
+<div class="kt md" data-k="seg"><img class="bgi" src="../a/ds2/outside.jpg" alt=""><img class="bgi in" src="../a/ds2/fire.jpg" alt=""><p class="kh"><span data-ru="Снаружи / внутри">Outside / inside</span><small>segment · glass</small></p>
 <div class="ks"><div class="glass segment" role="group" aria-label="Что показать в кадре"><button class="segment__item" type="button" tabindex="-1" aria-pressed="true">Снаружи</button><button class="segment__item" type="button" tabindex="-1" aria-pressed="false">Внутри</button></div></div><p class="chips"><span>outside</span><span>inside</span></p></div>
 <div class="kt dk on-dark" data-k="dark"><p class="kh"><span data-ru="На видео">On the film</span><small>on-dark</small></p>
 <div class="ks"><button class="btn btn--on-dark" type="button" tabindex="-1">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="chips"><span>default</span><span>hover</span><span>focus</span></p></div>
@@ -237,7 +246,7 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 <div class="ks"><div class="tot"><div class="stepper" role="group"><button class="stepper__btn" type="button" tabindex="-1" disabled><svg class="icon icon--20" aria-hidden="true"><use href="#i-minus"></use></svg></button><output class="stepper__value">1 человек</output><button class="stepper__btn" type="button" tabindex="-1"><svg class="icon icon--20" aria-hidden="true"><use href="#i-plus"></use></svg></button></div>
 <div class="form-price"><span class="form-price__label"><span class="pl">Итого за одного</span><small>72&nbsp;000 ₽ за человека</small></span><span class="form-price__value"><span class="pv">72&nbsp;000</span> ₽</span></div></div></div><p class="chips"><span data-ru="1 гость">1 guest</span><span data-ru="2 гостя">2 guests</span></p></div>
 <div class="kt" data-k="field"><p class="kh"><span data-ru="Поле">Field</span><small>border/field · error</small></p>
-<div class="ks"><div class="field"><label class="field__label">Имя*</label><input class="field__input" type="text" tabindex="-1" placeholder="Как к вам обращаться" aria-hidden="true"><p class="field__error" hidden><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"></use></svg>Укажите имя</p></div></div><p class="chips"><span>default</span><span>focus</span><span>error</span></p></div>
+<div class="ks"><div class="field"><label class="field__label">Имя*</label><input class="field__input" type="text" tabindex="-1" placeholder="Как к вам обращаться" aria-hidden="true"><p class="field__error"><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"></use></svg>Укажите имя</p></div></div><p class="chips"><span>default</span><span>focus</span><span>error</span></p></div>
 <div class="kt" data-k="rt"><p class="kh"><span data-ru="Раскрытие">Disclosure</span><small>round-toggle</small></p>
 <div class="ks"><div class="rt"><button class="round-toggle" type="button" tabindex="-1" aria-expanded="false"><svg class="icon icon--24 icon-plus" aria-hidden="true"><use href="#i-plus"></use></svg><svg class="icon icon--24 icon-minus" aria-hidden="true"><use href="#i-minus"></use></svg></button><span>Что входит в стоимость</span></div></div><p class="chips"><span>closed</span><span>hover</span><span>open</span></p></div>
 </div></section>
@@ -268,12 +277,12 @@ const K={
  step:(t,s)=>{const v=t.querySelector('.stepper__value'),b=t.querySelectorAll('.stepper__btn'),pl=t.querySelector('.pl'),pv=t.querySelector('.pv');
    v.textContent=s?'2 человека':'1 человек';b[0].disabled=!s;pl.textContent=s?'Итого за двоих':'Итого за одного';
    const a=s?72000:144000,z=s?144000:72000;if(FR||reduce){pv.textContent=fmt(z);return}const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/700),e=1-Math.pow(1-p,3);pv.textContent=fmt(Math.round((a+(z-a)*e)/1000)*1000);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
- field:(t,s)=>{const f=t.querySelector('.field'),i=t.querySelector('.field__input'),e=t.querySelector('.field__error');i.classList.toggle('is-focus',s===1);f.classList.toggle('is-error',s===2);e.hidden=s!==2;s===2?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')},
+ field:(t,s)=>{const f=t.querySelector('.field'),i=t.querySelector('.field__input'),e=t.querySelector('.field__error');i.classList.toggle('is-focus',s===1);f.classList.toggle('is-error',s===2);s===2?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')},
  rt:(t,s)=>{const b=t.querySelector('.round-toggle');b.classList.toggle('is-hover',s===1);b.setAttribute('aria-expanded',s===2)}
 };
 document.querySelectorAll('.kt').forEach((t,ti)=>{const fn=K[t.dataset.k],ch=[...t.querySelectorAll('.chips span')],n=ch.length;let s=0,tm=null;
  const go=v=>{s=v;fn(t,s);ch.forEach((c,i)=>c.classList.toggle('on',i===s))};go(Q.has('s')?Math.min(+Q.get('s'),n-1):0);
- vis(t,()=>{if(!tm)setTimeout(()=>{if(!tm)tm=setInterval(()=>go((s+1)%n),1600)},ti*220)},()=>{clearInterval(tm);tm=null})});
+ vis(t,()=>{if(!tm)setTimeout(()=>{if(!tm)tm=setInterval(()=>go((s+1)%n),2400)},ti*220)},()=>{clearInterval(tm);tm=null})});
 // language
 const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}

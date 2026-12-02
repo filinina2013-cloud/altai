@@ -1,60 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Edge states</title><style>@font-face{font-family:OS;src:url(a/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:OS;src:url(a/old-standard-tt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-latin-400-italic.woff2);unicode-range:U+0000-024F,U+2010-2027}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF,U+20BD}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
-@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}
-@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
-
-
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#f3f1ec}
-body{width:1400px;font-family:RF;-webkit-font-smoothing:antialiased;color:#242b2d}
-.bl{padding:160px 0 160px;--i2:#4f5557;--i3:#5e6466}
-.bh{display:grid;grid-template-columns:818.67px 1fr 292px;padding:0 80px;align-items:end}
-.bh .lb{grid-column:1/4;margin:0 0 24px;font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:var(--i3)}
-.bh h2{font:400 96px/100px OS,serif;letter-spacing:-.02em}
-.bh h2 em{display:block;font-style:italic}
-.bh .ld{grid-column:3;font:400 18px/28px RF;color:var(--i2)}
-html[lang=ru] .bh h2{font-size:80px;line-height:88px}
-.st{display:grid;grid-template-columns:397.33px 1fr;column-gap:24px;margin:80px 80px 0;align-items:start}
-.sb{all:unset;cursor:pointer;display:block;width:100%;padding:16px 0}
-.sb .c{display:block;font:italic 400 20px/32px OS,serif;color:var(--i3)}
-.sb .t{display:block;font:400 32px/40px OS,serif;color:var(--i3)}
-.sb .d{display:block;margin-top:8px;font:400 16px/24px RF;color:var(--i2);max-width:340px;display:none}
-.sb[aria-pressed=true] .c,.sb[aria-pressed=true] .t{color:#242b2d}
-.sb[aria-pressed=true] .d{display:block}
-.sb:focus-visible{outline:2px solid #29495c;outline-offset:4px}
-.scr{position:relative;aspect-ratio:1440/1000;border-radius:8px;overflow:hidden;box-shadow:0 32px 96px rgba(13,17,18,.18);background:#f3f1ec}
-.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-.scr video.on{opacity:1}
-.nt{margin:24px 0 0;font:400 16px/24px RF;color:var(--i2);max-width:340px}
-@media (prefers-reduced-motion:reduce){.scr video{transition:none}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Edge states</title><style>@font-face{font-family:OS;src:url(a/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:OS;src:url(a/old-standard-tt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-latin-400-italic.woff2);unicode-range:U+0000-024F,U+2010-2027}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF,U+20BD}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden}
+#states{padding:160px 80px}
+.lb{margin:0;font:500 14px/16px RF,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
+.g{display:grid;grid-template-columns:608px 608px;gap:24px;margin-top:48px}
+.c{margin:0;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 16px 48px rgba(13,17,18,.16),0 2px 8px rgba(13,17,18,.06);opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.c.w{grid-column:1/-1}
+.c:nth-child(2){transition-delay:.15s}.c:nth-child(3){transition-delay:.3s}
+.in .c{opacity:1;transform:none}
+.c figcaption{height:48px;display:flex;align-items:center;padding:0 20px;font:500 13px/16px RF,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
+.c video{display:block;width:100%;aspect-ratio:2160/1500;background:#e6e3dc}
+@media (prefers-reduced-motion:reduce){.c{opacity:1;transform:none;transition:none}}
 </style></head><body>
-<section class="bl" id="states">
- <div class="bh"><p class="lb" data-ru="Пограничные состояния">Edge states</p>
-  <h2 data-ru="Даже тупик<em>ведёт обратно.</em>">Even a dead end<em>leads back.</em></h2>
-  <p class="ld" data-ru="Три страницы вне основного сценария: битая ссылка, ошибка сервера и момент после заявки. Те же шрифты и токены, линейный рисунок и понятный путь назад.">Three pages outside the main flow: a broken link, a server error and the moment after a request. The same type and tokens, a line drawing and a clear way back.</p></div>
- <div class="st">
-  <div class="sl">
-   <button class="sb" type="button" aria-pressed="true"><span class="c">404</span><span class="t" data-ru="Тропу замело">The trail is snowed over</span><span class="d" data-ru="Страница не найдена. Горный хребет прорисовывается, идёт снег. Кнопка ведёт на главную, ссылка — к программе по дням.">Page not found. The ridge draws itself and snow falls. The button leads home, the link to the day-by-day programme.</span></button>
-   <button class="sb" type="button" aria-pressed="false"><span class="c">500</span><span class="t" data-ru="Что-то пошло не так">Something went wrong</span><span class="d" data-ru="Ошибка на стороне сайта. Костёр с дымом. Кнопка обновляет страницу, а текст подсказывает, что делать, если заявка могла не дойти.">An error on the site’s side. A campfire with smoke. The button reloads the page, and the text says what to do if a request may not have arrived.</span></button>
-   <button class="sb" type="button" aria-pressed="false"><span class="c" data-ru="Заявка">Request</span><span class="t" data-ru="Спасибо, до связи">Thank you, talk soon</span><span class="d" data-ru="После отправки формы. Чашка горячего чая. Текст говорит, когда ответит координатор, и честно отмечает, что это демонстрация.">After the form is sent. A cup of hot tea. The text says when the coordinator replies and notes honestly that this is a demo.</span></button>
-   <p class="nt" data-ru="Анимация живёт в CSS: линии рисуются один раз, снег и пар повторяются. При reduced motion рисунок сразу статичный.">The motion is CSS: the lines draw once, the snow and steam repeat. With reduced motion the drawing is static from the start.</p>
-  </div>
-  <div class="scr">
-   <video class="on" src="a/st/404.mp4" poster="a/st/404.jpg" muted playsinline preload="auto" aria-label="404 page animation"></video>
-   <video src="a/st/500.mp4" poster="a/st/500.jpg" muted playsinline preload="auto" aria-label="500 page animation"></video>
-   <video src="a/st/spasibo.mp4" poster="a/st/spasibo.jpg" muted playsinline preload="auto" aria-label="Thank-you page animation"></video>
-  </div>
- </div>
-</section>
-<script src="nolines.js"></script>
-<script>(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bs=[...document.querySelectorAll('.sb')],vs=[...document.querySelectorAll('.scr video')];let cur=0,user=false,seen=false;
-const play=v=>{if(reduce||window.__frame||!seen)return;v.currentTime=0;v.play().catch(()=>{})};
-const set=i=>{cur=i;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));vs.forEach((v,k)=>{v.classList.toggle('on',k===i);if(k!==i)v.pause()});play(vs[i])};
-bs.forEach((b,i)=>b.addEventListener('click',()=>{user=true;set(i)}));
-vs.forEach((v,i)=>v.addEventListener('ended',()=>{if(user){v.currentTime=0;v.play().catch(()=>{});return}set((i+1)%3)}));
-if(reduce)vs.forEach(v=>v.removeAttribute('src'));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen=true;play(vs[cur])}else vs.forEach(v=>v.pause())}),{threshold:.35}).observe(document.querySelector('.scr'));
-})();
+<section id="states"><p class="lb" data-ru="Пограничные состояния">Edge states</p>
+<div class="g" id="g">
+<figure class="c w"><figcaption data-ru="404 · Страница не найдена">404 · Page not found</figcaption><video src="a/st/404.mp4" poster="a/st/404.jpg" muted playsinline loop preload="auto" aria-label="404 page of the live site, animated"></video></figure>
+<figure class="c"><figcaption data-ru="500 · Ошибка сервера">500 · Server error</figcaption><video src="a/st/500.mp4" poster="a/st/500.jpg" muted playsinline loop preload="auto" aria-label="500 page of the live site, animated"></video></figure>
+<figure class="c"><figcaption data-ru="После заявки · Спасибо, до связи">After the request · Thank you</figcaption><video src="a/st/spasibo.mp4" poster="a/st/spasibo.jpg" muted playsinline loop preload="auto" aria-label="Thank-you page of the live site, animated"></video></figure>
+</div></section>
+<script>(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,g=document.getElementById('g'),vs=[...g.querySelectorAll('video')];
+if(reduce||window.__frame){g.classList.add('in');vs.forEach(v=>v.removeAttribute('src'));return}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){g.classList.add('in');vs.forEach((v,i)=>setTimeout(()=>v.play().catch(()=>{}),i*400))}else vs.forEach(v=>v.pause())}),{threshold:.2}).observe(g)})();
 const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
 addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}

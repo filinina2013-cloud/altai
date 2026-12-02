@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Testing and final</title><style>@font-face{font-family:OS;src:url(a/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:OS;src:url(a/old-standard-tt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-latin-400-italic.woff2);unicode-range:U+0000-024F,U+2010-2027}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF,U+20BD}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}
+@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#f3f1ec}
+body{width:1400px;font-family:RF;color:#242b2d;-webkit-font-smoothing:antialiased;overflow:hidden}
+/* tokens: surface/page #F3F1EC · surface/raised #FFFFFF · surface/inverse #242B2D · surface/night #0D1112 · text #242B2D #4F5557 #5E6466 · text/warm #8F4A1C · dark text #E9E7E2 #C3C7C5 #A8AEAD · text/warm dark #E0A878 · action/primary #29495C */
+.ts{padding:48px 80px 160px}
+.run{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
+.run i{font:italic 400 18px/16px OS,serif;letter-spacing:0;text-transform:none;margin-right:8px}
+.th{display:grid;grid-template-columns:924px 1fr;column-gap:24px;margin-top:80px;align-items:end}
+.th h2{font:400 96px/100px OS,serif;letter-spacing:-.02em;font-weight:400}
+.th h2 em{display:block}
+html[lang=ru] .th h2{font-size:84px;line-height:90px}
+.meta .m1{font:400 24px/32px RF}
+.meta .m2{margin-top:12px;font:400 15px/22px RF;color:#5e6466}
+.lead{margin-top:96px;display:grid;grid-template-columns:818.67px 1fr}
+.lead p{font:400 24px/36px RF}
+.nums{margin-top:96px;display:grid;grid-template-columns:502.67px 1fr;column-gap:24px;align-items:end}
+.n b{display:block;font:400 200px/160px OS,serif;font-weight:400;color:#8f4a1c;letter-spacing:-.03em}
+.n span{display:block;margin-top:24px;max-width:400px;font:400 16px/24px RF;color:#4f5557}
+.mom .q{font:italic 400 36px/46px OS,serif;max-width:700px;justify-self:end}
+.pair{margin-top:160px}
+.pair h3{margin-bottom:32px;font:400 40px/48px OS,serif;font-weight:400}
+.cmp{position:relative;width:1240px;border-radius:8px;overflow:hidden;box-shadow:0 32px 96px rgba(13,17,18,.18);touch-action:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#ffffff}
+.knob{position:absolute;top:50%;left:var(--x);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#ffffff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(13,17,18,.3)}
+.knob svg{width:22px;height:22px;stroke:#242b2d;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag{position:absolute;bottom:20px;padding:6px 12px;border-radius:999px;background:#242b2d;font:500 12px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#e9e7e2}
+.tag.l{left:20px}.tag.r{right:20px}
+.cmp:focus-visible{outline:2px solid #29495c;outline-offset:4px}
+.caps{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:20px}
+.caps p{font:400 16px/24px RF;color:#4f5557;max-width:500px}
+.caps p+p{justify-self:end;text-align:right}
+.obs{margin-top:160px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
+.ob .on{font:400 56px/56px OS,serif;color:#8f4a1c}
+.ob h4{margin-top:20px;font:600 20px/28px RF}
+.ob p:last-child{margin-top:12px;font:400 16px/24px RF;color:#4f5557;max-width:360px}
+.honest{margin-top:96px;font:400 15px/22px RF;color:#5e6466}
+/* final */
+.fn{background:#0d1112;color:#e9e7e2;padding:160px 80px 80px}
+.wis .lab{font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#a8aead}
+.wis h2{margin-top:32px;font:400 96px/100px OS,serif;font-weight:400;letter-spacing:-.02em;max-width:1240px}
+.wis h2 em{color:#e0a878}
+html[lang=ru] .wis h2{font-size:84px;line-height:90px}
+.site{display:inline-flex;align-items:center;gap:12px;margin-top:56px;padding:16px 28px;border:1px solid #5a6164;border-radius:999px;color:#e9e7e2;text-decoration:none;font:500 16px/20px RF}
+.site svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.site:hover{background:#e9e7e2;color:#0d1112}
+.card{position:relative;margin-top:160px;border-radius:24px;background:#242b2d;overflow:hidden;padding:32px 48px 48px;min-height:640px}
+.glow{position:absolute;right:-200px;top:-260px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(224,168,120,.32),rgba(224,168,120,0) 65%);pointer-events:none}
+.pills{position:relative;display:flex;gap:8px}
+.pills span{padding:6px 14px;border-radius:999px;background:rgba(233,231,226,.08);font:500 13px/18px RF;color:#c3c7c5}
+.pills .sp{flex:1;background:none}
+.thx{position:relative;margin-top:72px;font:400 18px/26px RF;color:#a8aead}
+.big{position:relative;margin-top:12px;max-width:900px;font:400 128px/120px OS,serif;font-weight:400;letter-spacing:-.025em}
+.big em{color:#e0a878}
+html[lang=ru] .big{font-size:104px;line-height:104px}
+.me{position:absolute;right:80px;top:150px;width:200px;height:200px}
+.ring{position:absolute;inset:0;animation:spin 24s linear infinite}
+.ring text{font:500 10.5px RF;letter-spacing:.12em;fill:#c3c7c5}
+.ph{position:absolute;left:32px;top:32px;width:136px;height:136px;border-radius:50%;background:#3a4245 center/cover;display:grid;place-items:center}
+.ph span{font:italic 400 44px/1 OS,serif;color:#e9e7e2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about{position:relative;margin-top:72px;width:502.67px}
+.about .lb{font:500 12px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#e0a878}
+.bio{margin-top:12px;font:400 18px/28px RF;color:#e9e7e2}
+.tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 12px;border-radius:999px;background:rgba(233,231,226,.08);font:400 13px/18px RF;color:#c3c7c5}
+.cts{position:absolute;right:48px;bottom:48px;width:502.67px;display:grid;row-gap:12px}
+.ct{display:grid;grid-template-columns:40px 1fr 20px;align-items:center;column-gap:16px;padding:16px 20px;border-radius:14px;background:rgba(233,231,226,.06);color:#e9e7e2;text-decoration:none;font:500 20px/26px RF}
+.ct svg{width:40px;height:40px;padding:9px;border-radius:10px;background:rgba(13,17,18,.35);stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct small{display:block;font:400 12px/16px RF;color:#c3c7c5;opacity:.85}
+.ct.pri{background:#29495c}
+.ct.pri small{color:#e4eaed}
+.ct i{font-style:normal;opacity:.7}
+.ct:hover{transform:translateY(-2px)}
+.ct{transition:transform .2s}
+.sig{margin-top:48px;font:400 14px/20px RF;color:#a8aead}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style></head><body><section class="ts" id="test">
+<div class="run"><span><i>04</i><span data-ru="Проверка">Validate</span></span><span data-ru="Юзабилити-тест">Usability testing</span></div>
+<div class="th"><h2 data-ru="Исключения были на странице. <em>Их никто не нашёл.</em>">The exclusions were on the page. <em>No one found them.</em></h2>
+<div class="meta"><p class="m1" data-ru="6 участников · 7 заданий">6 participants · 7 tasks</p><p class="m2" data-ru="ПК и телефон · 13–14 ноября 2026. По каждому заданию — успех, время, ошибки и оценка лёгкости от 1 до 7.">Desktop and phone · 13–14 November 2026. Success, time, errors and an ease score from 1 to 7 for every task.</p></div></div>
+<div class="lead"><p data-ru="Шесть участников, семь заданий. Сложнее всего было с бюджетом: никто из шести не нашёл, что не входит в цену. Я поставила исключения рядом с ценой, повторила их в итоге формы и дала ссылку на полную расшифровку. Двое из шести неверно поняли длительность поездки, поэтому даты и длительность переехали на первый экран.">Six participants, seven tasks. The hardest task was the budget: none of the six found what the price did not include. I placed the exclusions next to the price, repeated them in the form total and linked a full breakdown. Two of six misread the trip length, so the dates and duration moved to the first screen.</p></div>
+<div class="nums"><div class="n"><b data-ru="2,5">2.5</b><span data-ru="из 7 — средняя оценка лёгкости задания про бюджет, самая низкая из семи.">out of 7 — the average ease score for the budget task, the lowest of the seven.</span></div>
+<div class="n mom"><p class="q" data-ru="Один участник сам нашёл итог за двоих, 144&nbsp;000&nbsp;₽, через форму — но исключения искал в «Вопросах и ответах», а не рядом с ценой.">One participant found the total for two, 144&nbsp;000&nbsp;₽, through the form on his own — but looked for the exclusions in the FAQ, not next to the price.</p></div></div>
+<div class="pair"><h3 data-ru="Цена">The price</h3><div class="cmp" id="s1" tabindex="0" role="slider" aria-label="After · the price per person with “without flights, insurance and transfer” right under it.: before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%;height:651px"><img src="a/tst/after-trip.jpg" alt="After the test"><img class="top" src="a/tst/before-trip.jpg" alt="Version tested on 13–14 November"><div class="bar"></div><div class="knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><span class="tag l" data-ru="До · на тесте">Before · tested</span><span class="tag r" data-ru="После">After</span></div><div class="caps"><p data-ru="До · «от 72&nbsp;000&nbsp;₽», исключения только в отдельном блоке ниже.">Before · “from 72&nbsp;000&nbsp;₽”, the exclusions only in a separate block further down.</p><p data-ru="После · цена за человека и сразу под ней «без авиабилетов, страховки и трансфера».">After · the price per person with “without flights, insurance and transfer” right under it.</p></div></div>
+<div class="pair"><h3 data-ru="Первый экран">The first screen</h3><div class="cmp" id="s2" tabindex="0" role="slider" aria-label="After · dates, “5 days / 4 nights”, the price and a direct link to the participant guide.: before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%;height:775px"><img src="a/tst/after-hero.jpg" alt="After the test"><img class="top" src="a/tst/before-hero.jpg" alt="Version tested on 13–14 November"><div class="bar"></div><div class="knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><span class="tag l" data-ru="До · на тесте">Before · tested</span><span class="tag r" data-ru="После">After</span></div><div class="caps"><p data-ru="До · настроение без дат и длительности.">Before · a mood line without dates or length.</p><p data-ru="После · даты, «5 дней / 4 ночи», цена и прямой вход в памятку.">After · dates, “5 days / 4 nights”, the price and a direct link to the participant guide.</p></div></div>
+<div class="obs"><div class="ob"><p class="on"><span data-ru="6 из 6">6 of 6</span></p><h4 data-ru="Не находят, что не входит">Exclusions not found</h4><p data-ru="Искали в проживании, в подвале или в «Вопросах». Теперь исключения стоят под ценой и повторяются в итоге формы.">Searched in the stay section, the footer or the FAQ. Now the exclusions sit under the price and repeat in the form total.</p></div><div class="ob"><p class="on"><span data-ru="2 из 6">2 of 6</span></p><h4 data-ru="Путают длительность">Trip length misread</h4><p data-ru="Читали как семь дней или три. Даты и «5 дней / 4 ночи» вынесены на первый экран.">Read it as seven days or three. Dates and “5 days / 4 nights” moved to the first screen.</p></div><div class="ob"><p class="on"><span data-ru="3 из 6">3 of 6</span></p><h4 data-ru="Ошибки формы не объясняли">Form errors did not explain</h4><p data-ru="«Ничего не произошло» после отправки. Теперь каждое поле говорит, что исправить, а над формой — общая подсказка.">“Nothing happened” after sending. Each field now says what to fix, with a summary above the form.</p></div></div>
+<p class="honest" data-ru="Правки сделаны по этому тесту. Второго раунда с новыми участниками не было.">The changes come from this test. There was no second round with new participants.</p>
+</section><section class="fn" id="final">
+<div class="wis"><p class="lab" data-ru="Итог">Result and reflection</p>
+<h2 data-ru="Я научилась считать атмосферу и понятность <em>отдельными целями дизайна — и проверять обе.</em>">I learned to treat atmosphere and clarity <em>as separate design goals — and test both.</em></h2>
+<a class="site" href="https://filinina2013-cloud.github.io/altai/" target="_blank" rel="noopener"><span data-ru="Открыть сайт">View the live site</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+<div class="card"><div class="glow"></div>
+<div class="pills"><span>UX/UI design</span><span><span data-ru="Веб">Web</span></span><span><span data-ru="Кейс · 2026">Case study · 2026</span></span><span class="sp"></span><span>ALTAI</span></div>
+<p class="thx" data-ru="Спасибо, что дочитали до конца">Thank you for reading to the end</p>
+<h2 class="big" data-ru="Давайте<br>работать <em>вместе.</em>">Let’s work<br><em>together.</em></h2>
+<div class="me"><div class="ring"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text textLength="512" lengthAdjust="spacing"><textPath href="#c" textLength="512">OPEN TO NEW PROJECTS · ANNA FILININA · OPEN TO NEW PROJECTS · ANNA FILININA · </textPath></text></svg></div>
+<div class="ph" id="portrait" role="img" aria-label="Anna Filinina" style="background-image:url(a/tst/portrait.jpg)"></div></div>
+<div class="about"><p class="lb" data-ru="Обо мне">About me</p><p class="bio" data-ru="Продуктовый дизайнер (UX/UI) с опытом 3+ года в интерфейсах и цифровых продуктах.">Product designer (UX/UI) with 3+ years of experience in interfaces and digital products.</p>
+<div class="tags"><span>SaaS</span><span>EdTech</span><span>E-commerce</span><span>TravelTech</span><span>B2B</span></div></div>
+<div class="cts"><a class="ct pri" href="https://t.me/Kollinzli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg><span><small>Telegram</small>@Kollinzli</span><i>↗</i></a>
+<a class="ct" href="mailto:Filinina2013@mail.ru"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small>Filinina2013@mail.ru</span><i>↗</i></a></div>
+</div>
+<p class="sig">design by Filinina · ALTAI 2026</p>
+</section><script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.cmp').forEach(c=>{let v=50,drag=false,user=false;
+ const set=p=>{v=Math.max(0,Math.min(100,p));c.style.setProperty('--x',v+'%');c.setAttribute('aria-valuenow',Math.round(v))};
+ const at=e=>{const r=c.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
+ c.addEventListener('pointerdown',e=>{drag=true;user=true;c.setPointerCapture(e.pointerId);set(at(e))});
+ c.addEventListener('pointermove',e=>{if(drag)set(at(e))});c.addEventListener('pointerup',()=>drag=false);
+ c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){user=true;set(v-5)}if(e.key==='ArrowRight'){user=true;set(v+5)}});
+ if(reduce)return;set(88);
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const t0=performance.now();
+  const f=n=>{if(user)return;const p=Math.min(1,(n-t0)/2600),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;set(88-76*e);if(p<1)requestAnimationFrame(f);
+   else setTimeout(()=>{if(user)return;const t1=performance.now();const g=m=>{if(user)return;const q=Math.min(1,(m-t1)/1600),k=1-Math.pow(1-q,3);set(12+38*k);if(q<1)requestAnimationFrame(g)};requestAnimationFrame(g)},900)};requestAnimationFrame(f)}},{threshold:.5});io.observe(c)});
+const rv=[...document.querySelectorAll('.th,.lead,.nums,.obs .ob,.wis,.card')];rv.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(e.classList.contains('ob')?[...e.parentNode.children].indexOf(e)*120:0)+'ms'});
+if(reduce)rv.forEach(e=>e.classList.add('in'));else{const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.2});rv.forEach(e=>o.observe(e))}
+const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
+function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
+addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
+</script></body></html>
