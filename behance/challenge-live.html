@@ -4,61 +4,66 @@
 @font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}
 @font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000}
 @font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
-:root{--page:#f3f1ec;--warm:#fafaf8;--raised:#ffffff;--night:#0d1112;--i1:#242b2d;--i2:#4f5557;--i3:#5e6466;--w:#8f4a1c;--b1:#d2cec5;--b2:#b9b4aa;--sp:#29495c;
---d1:#e9e7e2;--d2:#c3c7c5;--d3:#a8aead;--dw:#e0a878;--db:#3a4245}
-*{box-sizing:border-box}body{margin:0;background:var(--page)}p,h2,h3{margin:0;font-weight:400}
-.f{width:1400px;background:var(--page);color:var(--i1);font-family:RF,system-ui,sans-serif;padding:48px 80px 112px}
-.run{display:flex;justify-content:space-between;font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:var(--i3)}
-.run b{font:italic 400 18px/16px OS,serif;letter-spacing:0;text-transform:none;margin-right:10px}
-.top{display:grid;grid-template-columns:818.67px 1fr;column-gap:24px;margin-top:48px}
-.top h2{font:400 120px/128px OS,serif;letter-spacing:-.02em;white-space:nowrap}.top h2 em{font-style:italic;color:var(--w)}
-.sup{grid-column:2;padding-top:16px;padding-left:80px}.sup p{font:400 18px/28px RF;color:var(--i2)}.sup p+p{margin-top:16px;color:var(--i3)}
-.conflict{margin-top:32px;font:400 32px/40px OS,serif}
-.lab{font:500 13px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:var(--i3)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.chip{font:500 12px/16px RF;letter-spacing:.04em;padding:4px 10px;border:1px solid var(--b1);border-radius:999px;color:var(--i2)}
-.wint{margin-top:24px;border:1.5px dashed var(--b2);padding:32px 40px;display:grid;grid-template-columns:292px repeat(3,1fr);column-gap:24px;align-items:start}
-.wint .h{font:italic 400 32px/40px OS,serif}.wint .s{margin-top:8px;font:400 15px/24px RF;color:var(--i3)}
-.wint .q{font:400 18px/28px RF;color:var(--i1);padding-left:20px;border-left:1px solid var(--b1)}
 
-.sec{margin-top:96px;display:flex;justify-content:space-between;align-items:baseline}
-.panels{margin-top:24px;display:grid;grid-template-columns:608px 608px;column-gap:24px;align-items:stretch}
-.pn{display:flex;flex-direction:column}
-.pn .ph{height:240px;background-size:cover;background-position:center}
-.pn .bd{padding:40px 40px 16px}
-.pn .tg{font:500 13px/16px RF;letter-spacing:.1em;text-transform:uppercase}
-.pn .gw{margin-top:12px;font:400 88px/88px OS,serif;letter-spacing:-.02em}
-.pn .gd{margin-top:16px;font:400 18px/28px RF;max-width:480px}
-.pn .qs{padding:0 40px 40px}
-.pn .qr{padding:24px 0;border-top:1px solid}
-.pn .qr h3{font:400 28px/36px OS,serif}.pn .qr p{margin-top:8px;font:400 17px/24px RF}
-.cold{background:var(--night);color:var(--d1)}.cold .tg{color:var(--d3)}.cold .gd,.cold .qr p{color:var(--d2)}.cold .qr{border-color:var(--db)}
-.cold .chip{border-color:var(--db);color:var(--d3)}
-.warmp{background:var(--warm)}.warmp .tg{color:var(--w)}.warmp .gd,.warmp .qr p{color:var(--i2)}.warmp .qr{border-color:var(--b2)}
-.warmp .ph{flex:1;min-height:240px}
-.warmp .chip{border-color:var(--b2)}
-html[lang=ru] .top h2{font-size:72px;line-height:96px;margin-top:16px}html[lang=ru] .pn .gw{font-size:72px;line-height:88px}.stmt{margin:160px 0 0;text-align:center}
-.stmt h2{margin:0;font:400 132px/132px OS,serif!important;letter-spacing:-.025em;white-space:nowrap}
-.stmt h2 em{font-style:italic;color:inherit}
-html[lang=ru] .stmt h2{font-size:104px!important;line-height:112px!important}
-.stmt .cf{margin:48px auto 0;font:400 22px/34px RF;color:var(--i2)}
-.pre{margin-top:200px;display:grid;grid-template-columns:608px 1fr 292px;column-gap:24px;align-items:start}
-.pre .p1{font:400 24px/36px RF;color:var(--i1)}
-.pre .p2{grid-column:3;font:400 16px/24px RF;color:var(--i3)}
-.sec{margin-top:80px!important}
-</style></head><body><section class="f" id="f"><div class="run"><span><b>02</b><span data-ru="Исследование и стратегия">Discovery &amp; Strategy</span></span><span data-ru="Задача">The challenge</span></div>
-<div class="stmt"><h2 data-ru="Захотеть — легко.<br><em>Представить — трудно.</em>">Easy to want.<br><em>Hard to picture.</em></h2><p class="cf" data-ru="Поездка должна одновременно привлекать<br>и быть понятной.">The trip has to feel inviting<br>and read clearly at the same time.</p></div><div class="pre"><p class="p1" data-ru="В интервью люди хотели оценить поездку до решения — темп, кто ведёт, что оплачивается отдельно, — а после брони быстро находить практичные детали.">In the interviews, people wanted to judge a trip before committing — the pace, who leads, what costs extra — and, once they had booked, to find the practical details quickly.</p><p class="p2" data-ru="Зима добавляет вопросы, которых в интервью не было. Они остаются гипотезами до проверки.">Winter adds questions the interviews did not cover. Those stay hypotheses until tested.</p></div><div class="sec"><p class="lab" data-ru="Что людям нужно знать — и когда">What people need to know — and when</p><p class="lab" data-ru="Звучало в интервью · P01–P05">Heard in interviews · P01–P05</p></div>
-<div class="panels">
- <div class="pn cold"><div class="ph" style="background-image:url(a/vf4.5.jpg);background-position:50% 60%"></div>
-  <div class="bd"><p class="tg" data-ru="01 · До брони">01 · Before booking</p><p class="gw" data-ru="Решиться">Decide</p><p class="gd" data-ru="Будущий участник может представить дни, людей и полную стоимость — и оставляет заявку.">A prospective traveller can picture the days, the people and the full cost — and leaves a request.</p></div>
-  <div class="qs"><div class="qr"><h3 data-ru="Нагрузка">Load</h3><p data-ru="Сколько идти пешком — и можно ли пропустить прогулку?">How long are the walks — and can I skip one?</p><div class="chips"><span class="chip">P02</span><span class="chip">P03</span><span class="chip">P04</span><span class="chip">P05</span></div></div><div class="qr"><h3 data-ru="Безопасность">Safety</h3><p data-ru="Кто ведёт группу и кто ответит, если что-то пойдёт не так?">Who leads the group, and who answers if something goes wrong?</p><div class="chips"><span class="chip">P01–P05</span></div></div><div class="qr"><h3 data-ru="Быт">Living</h3><p data-ru="Комнаты, питание, баня — и что не входит в цену.">Rooms, meals, the banya — and what the price leaves out.</p><div class="chips"><span class="chip">P01</span><span class="chip">P02</span><span class="chip">P03</span><span class="chip">P04</span></div></div></div></div>
- <div class="pn warmp"><div class="bd"><p class="tg" data-ru="02 · После брони">02 · After booking</p><p class="gw" data-ru="Собраться">Prepare</p><p class="gd" data-ru="Записавшийся участник находит расписание, место встречи, контакты и список вещей — до поездки и в дороге.">A confirmed participant finds the schedule, meeting point, contacts and packing list — before the trip and on the way.</p></div>
-  <div class="qs"><div class="qr"><h3 data-ru="После брони">After booking</h3><p data-ru="Где встречаемся, кому звонить, что взять с собой?">Where do we meet, who do I call, what do I pack?</p><div class="chips"><span class="chip">P01</span><span class="chip">P02</span><span class="chip">P03</span><span class="chip">P05</span></div></div></div>
-  <div class="ph" style="background-image:url(a/film-2.jpg);background-position:50% 62%"></div></div>
+*{box-sizing:border-box}body{margin:0;background:#f3f1ec}p,h2,h3{margin:0;font-weight:400}
+.f{position:relative;width:1400px;height:1790px;background:#f3f1ec;color:#242b2d;font-family:RF,system-ui,sans-serif}
+.a{position:absolute}
+.lb{font:600 14px/20px RF;letter-spacing:.06em;text-transform:uppercase;color:#4f5557}
+.lb2{font:500 14px/20px RF;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
+.st{left:280px;top:206px;width:840px;text-align:center;font:400 120px/132px OS,serif;white-space:nowrap}
+.st em{font-style:italic;color:#8f4a1c}
+html[lang=ru] .st{font-size:96px;line-height:132px}
+.cf{left:478px;top:510px;width:444px;text-align:center;font:400 24px/35px RF;color:#4f5557}
+.p1{left:80px;top:780px;width:600px;font:400 24px/35px RF}
+.p2{left:997px;top:780px;width:323px;font:400 18px/26px RF;color:#4f5557}
+.pn{top:678px;width:608px;height:866px;overflow:hidden}
+.pn .ph{position:absolute;left:0;width:608px;object-fit:cover;display:block}
+.dk{left:80px;background:#0d1112;color:#e9e7e2}
+.lt{left:712px;background:#fafaf8;color:#242b2d}
+.tg{font:500 14px/20px RF;letter-spacing:.1em;text-transform:uppercase}
+.gw{font:400 88px/97px OS,serif}
+html[lang=ru] .gw{font-size:72px}
+.gd{width:468px;font:400 18px/22px RF}
+.qh{font:400 40px/44px OS,serif}
+.qp{width:468px;font:400 14px/22px RF}
+.wb{left:80px;top:1568px;width:1240px;height:142px;border:1px dashed #242b2d}
+.wh{left:113px;top:1601px;width:400px;font:400 40px/44px OS,serif;color:#4f5557}
+html[lang=ru] .wh{font-size:34px}
+.ws{left:113px;top:1655px;width:359px;font:400 14px/22px RF;color:#5e6466}
+.wq{top:1601px;width:231px;font:400 18px/26px RF;color:#4f5557}
+</style></head><body><section class="f" id="f">
+<p class="a lb" style="left:80px;top:80px" data-ru="02 / Исследование и стратегия">02 / Discovery &amp; Strategy</p>
+<p class="a lb" style="right:80px;top:80px" data-ru="Задача">The challenge</p>
+<h2 class="a st" data-ru="Захотеть — легко.<br><em>Представить — трудно.</em>">Easy to want.<br><em>Hard to picture.</em></h2>
+<p class="a cf" data-ru="Поездка должна одновременно привлекать<br>и быть понятной.">The trip has to feel inviting<br>and read clearly at the same time.</p>
+
+
+<p class="a lb2" style="left:80px;top:630px" data-ru="Что людям нужно знать — и когда">What people need to know — and when</p>
+<p class="a lb2" style="right:80px;top:630px" data-ru="Звучало в интервью">Heard in interviews</p>
+<div class="a pn dk"><img class="ph" src="a/vf4.5.jpg" alt="Snowy valley in the Altai mountains" style="top:0;height:264px;object-position:50% 60%">
+ <p class="a tg" style="left:33px;top:299px;color:#a8aead" data-ru="01 / До брони">01 / Before booking</p>
+ <p class="a gw" style="left:33px;top:329px" data-ru="Решиться">Decide</p>
+ <p class="a gd" style="left:33px;top:440px" data-ru="Будущий участник может представить дни, людей и полную стоимость — и оставляет заявку.">A prospective traveller can picture the days, the people and the full cost — and leaves a request.</p>
+ <h3 class="a qh" style="left:33px;top:528px" data-ru="Нагрузка">Load</h3><p class="a qp" style="left:33px;top:582px" data-ru="Сколько идти пешком — и можно ли пропустить прогулку?">How long are the walks — and can I skip one?</p>
+ <h3 class="a qh" style="left:33px;top:634px" data-ru="Безопасность">Safety</h3><p class="a qp" style="left:33px;top:688px" data-ru="Кто ведёт группу и кто ответит, если что-то пойдёт не так?">Who leads the group, and who answers if something goes wrong?</p>
+ <h3 class="a qh" style="left:33px;top:740px" data-ru="Быт">Living</h3><p class="a qp" style="left:33px;top:794px" data-ru="Комнаты, питание, баня — и что не входит в цену.">Rooms, meals, the banya — and what the price leaves out.</p>
 </div>
-<div class="wint"><div><p class="h" data-ru="Проверить зимой">To validate in winter</p><p class="s" data-ru="Гипотезы — в интервью не звучали, ещё проверить.">Hypotheses — not raised in the interviews, still to test.</p></div><p class="q" data-ru="Насколько будет холодно и что надеть?">How cold will it be, and what should I wear?</p><p class="q" data-ru="Какая нужна экипировка и что выдадут?">What gear do I need, and what is provided?</p><p class="q" data-ru="Что будет с планом в мороз или снегопад?">What happens to the plan in frost or heavy snow?</p></div>
+<div class="a pn lt">
+ <p class="a tg" style="left:33px;top:45px;color:#8f4a1c" data-ru="02 / После брони">02 / After booking</p>
+ <p class="a gw" style="left:33px;top:75px" data-ru="Собраться">Prepare</p>
+ <p class="a gd" style="left:33px;top:186px" data-ru="Записавшийся участник находит расписание, место встречи, контакты и список вещей — до поездки и в дороге.">A confirmed participant finds the schedule, meeting point, contacts and packing list — before the trip and on the way.</p>
+ <h3 class="a qh" style="left:33px;top:274px" data-ru="После брони">After booking</h3><p class="a qp" style="left:33px;top:328px" data-ru="Где встречаемся, кому звонить, что взять с собой?">Where do we meet, who do I call, what do I pack?</p>
+ <img class="ph" src="a/film-2.jpg" alt="Wooden gazebo at the base in winter" style="top:385px;height:481px;object-position:50% 62%">
+</div>
+<div class="a wb"></div>
+<p class="a wh" data-ru="Проверить зимой">To validate in winter</p>
+<p class="a ws" data-ru="Гипотезы — в интервью не звучали, ещё проверить.">Hypotheses — not raised in the interviews, still to test.</p>
+<p class="a wq" style="left:522px" data-ru="Насколько будет холодно и что надеть?">How cold will it be, and what should I wear?</p>
+<p class="a wq" style="left:803px" data-ru="Какая нужна экипировка и что выдадут?">What gear do I need, and what is provided?</p>
+<p class="a wq" style="left:1084px;width:236px" data-ru="Что будет с планом в мороз или снегопад?">What happens to the plan<br>in frost or heavy snow?</p>
 </section><script>
 const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
 addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});
 try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
-</script><script src="nolines.js"></script></body></html>
+</script></body></html>
