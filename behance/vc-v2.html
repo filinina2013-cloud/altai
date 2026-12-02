@@ -20,26 +20,27 @@ html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden;color:#2
 .warm .sh .lb{color:#c9c6bf}
 .pad{padding:160px 0}
 /* film on photo */
-.photo{height:1200px;overflow:hidden;background:#0d1112}
+.photo{height:1140px;overflow:hidden;background:#0d1112}
 .photo>.bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scr{position:absolute;left:180px;top:150px;width:1040px;height:686px;border-radius:8px;overflow:hidden;box-shadow:0 24px 64px rgba(13,17,18,.35)}
+.scr{position:absolute;left:180px;top:150px;width:1040px;height:621px;border-radius:8px;overflow:hidden;box-shadow:0 24px 64px rgba(13,17,18,.35)}
 .scr{display:flex;flex-direction:column}
-.bar{flex:none;height:36px;background:#e6e3dc;display:flex;align-items:center;justify-content:center;position:relative}
-.bar span{width:360px;height:22px;border-radius:6px;background:#f3f1ec;display:flex;align-items:center;justify-content:center;font:400 12px/16px RF;color:#4f5557}
+.bar{flex:none;height:36px;background:#242b2d;display:flex;align-items:center;justify-content:center;position:relative}
+.bar span{width:360px;height:22px;border-radius:6px;background:#0d1112;display:flex;align-items:center;justify-content:center;font:400 12px/16px RF;color:#c9c6bf}
 .scr video,.scr img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top}
 .cap{margin:0;font:500 13px/16px RF;letter-spacing:.1em;text-transform:uppercase}
-.photo .cap{position:absolute;left:180px;top:1066px;color:#c9c6bf}
+.photo .cap{position:absolute;left:180px;top:1001px;color:#c9c6bf}
 /* framed video on light */
 .frm{margin:64px 80px 0;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(13,17,18,.06)}
-.frm video{display:block;width:100%;aspect-ratio:1.6}
+.frm video{display:block;width:100%;aspect-ratio:16/9}
+.frm{border-radius:8px!important}
 .tags{display:flex;gap:40px;margin:32px 80px 0}
 .tags .cap{color:#5e6466}
 /* form */
 .form{height:auto;padding:160px 0 160px}
-.form .scr{position:relative;left:auto;top:auto;margin:64px auto 0;width:840px;height:1086px}
+.form .scr{position:relative;left:auto;top:auto;margin:64px auto 0}
 .trio{display:grid;grid-template-columns:repeat(3,397.33px);column-gap:24px;margin:80px 80px 0}
 .trio figure{margin:0}
-.trio img{display:block;width:100%;aspect-ratio:1440/1800;object-fit:cover;object-position:top;border-radius:4px}
+.trio img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:4px}
 .trio figcaption{margin-top:20px;color:#f3f1ec}
 /* phone scene */
 .scene{display:grid;grid-template-columns:608px 292px 292px;column-gap:24px;margin:64px 80px 0;align-items:start}
@@ -65,12 +66,12 @@ html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden;color:#2
 <header class="hd"><div class="run"><span><i>03</i><span data-ru="Дизайн">Design</span></span><span data-ru="Интерфейс в работе">The interface in use</span></div>
 <h2 data-ru="Холод снаружи,<br><em>тепло в интерфейсе.</em>">Cold outside,<br><em>warm in the interface.</em></h2>
 </header>
-<section class="sec photo"><img class="bgp" src="a/iu/bg-mountains.jpg" alt=""><div class="sh" style="position:relative;padding-top:120px"><div><p class="lb" data-ru="Визуальный язык">Visual language</p><h3 data-ru="Пространство для <em>тишины.</em>">Room for <em>silence.</em></h3></div></div><div class="scr" style="top:340px"><div class="bar"><span>altai-vnutri.ru</span></div><video class="lv " src="a/vc/flow1.mp4" poster="a/vc/flow1.jpg" muted playsinline loop preload="metadata" aria-label="Live site: first screen, photo reel and about"></video></div><p class="cap" data-ru="Живой сайт, 1440 px">Live site, 1440 px</p></section>
+<section class="sec photo"><img class="bgp" src="a/iu/bg-mountains.jpg" alt=""><div class="sh" style="position:relative;padding-top:120px"><div><p class="lb" data-ru="Визуальный язык">Visual language</p><h3 data-ru="Пространство для <em>тишины.</em>">Room for <em>silence.</em></h3></div></div><div class="scr" style="top:340px"><div class="bar"><span>altai-vnutri.ru</span></div><video class="lv " src="a/iu/film.mp4" poster="a/iu/film.jpg" muted playsinline loop preload="metadata" aria-label="Live site: first screen, photo reel and about"></video></div><p class="cap" data-ru="Живой сайт, 1440 px">Live site, 1440 px</p></section>
 
 
 
 <section class="sec pad"><div class="sh"><div><p class="lb" data-ru="Программа">Programme</p><h3 data-ru="Пять дней. <em>Свой ритм.</em>">Five days. <em>Your own rhythm.</em></h3></div></div>
-<div class="frm"><video class="lv " src="a/vc/flow2.mp4" poster="a/vc/flow2.jpg" muted playsinline loop preload="metadata" aria-label="Outside and inside switch, programme and day chapters"></video></div>
+<div class="frm"><div class="bar"><span>altai-vnutri.ru</span></div><video class="lv " src="a/iu/prog.mp4" poster="a/iu/prog.jpg" muted playsinline loop preload="metadata" aria-label="Outside and inside switch, programme and day chapters"></video></div>
 <div class="tags"><p class="cap" data-ru="Снаружи / внутри">Outside / inside</p><p class="cap" data-ru="Главы дней">Day chapters</p><p class="cap" data-ru="По желанию">Optional, marked</p></div></section>
 
 <section class="sec photo form"><img class="bgp" src="a/iu/bg-lake.jpg" alt=""><div class="sh" style="position:relative"><div><p class="lb" data-ru="Цена и заявка">Price and request</p><h3 data-ru="Полная цена — <em>до заявки.</em>">The full price, <em>before the request.</em></h3></div></div>
