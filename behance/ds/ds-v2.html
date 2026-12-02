@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Design system v2</title>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/sections.css"><link rel="stylesheet" href="css/states.css">
+<style>
+html,body{background:var(--color-surface-page);scroll-behavior:auto}
+body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
+.sheet{position:relative;padding:48px 80px 0}
+.run{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary)}
+.run i{font:italic 400 18px/16px var(--font-serif);letter-spacing:0;text-transform:none;margin-right:8px}
+.top{display:grid;grid-template-columns:818.67px 1fr 292px;margin-top:48px}
+.top h2{margin:0;font:400 96px/100px var(--font-serif);letter-spacing:-.02em}
+.top h2 em{display:block}
+.top .intro{grid-column:3;margin:16px 0 0;font:400 18px/28px var(--font-sans);color:var(--color-text-secondary)}
+.lb{margin:0;font:500 14px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary)}
+.bhd{display:flex;justify-content:space-between;align-items:baseline}
+.h3{margin:24px 0 0;font:400 48px/56px var(--font-serif);letter-spacing:-.01em}
+.h3 em{font-style:italic}
+/* ---- type ---- */
+#type{margin-top:200px}
+.stage{position:relative;height:216px;margin-top:64px;overflow:hidden}
+.ln{position:absolute;left:0;top:0;display:flex;gap:.24em;white-space:nowrap;font:400 176px/208px var(--font-serif);letter-spacing:-.03em}
+.ln span{display:inline-block;transform:translateY(0);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.ln.b{font-style:italic}
+.ln.b span{transform:translateY(110%)}
+.stage.flip .ln.a span{transform:translateY(-110%)}
+.stage.flip .ln.b span{transform:translateY(0)}
+.ln span:nth-child(2){transition-delay:.08s}
+.smeta{display:flex;justify-content:space-between;margin-top:24px}
+#mv{display:inline-block;transition:opacity .3s}
+.meta b{display:block;font:400 40px/44px var(--font-serif);letter-spacing:-.01em}
+.meta b i{font-style:normal;display:inline-block;transition:opacity .45s}
+.meta .lb{margin-top:8px}
+.spec{display:grid;grid-template-columns:608px 608px;column-gap:24px;margin-top:96px}
+.aa{margin:0;font-size:200px;line-height:180px}
+.aa.s{font-family:var(--font-serif);letter-spacing:-.02em}
+.aa.r{font-family:var(--font-sans);font-weight:600;letter-spacing:-.04em}
+.fn{margin:32px 0 0;font:600 20px/28px var(--font-sans)}
+.fd{margin:4px 0 0;font:400 17px/26px var(--font-sans);color:var(--color-text-secondary)}
+.gl{margin:24px 0 0;font:400 17px/28px var(--font-sans);color:var(--color-text-tertiary);letter-spacing:.02em}
+.gl.s{font-family:var(--font-serif);font-size:20px}
+.rows{margin-top:48px}
+.row{display:flex;justify-content:space-between;align-items:baseline;min-height:64px;padding:8px 0;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.in .row{opacity:1;transform:none}
+.row .k{white-space:nowrap}
+.row .v{font:400 14px/20px var(--font-sans);color:var(--color-text-tertiary);text-align:right;white-space:nowrap}
+.row .v b{display:block;font-weight:600;color:var(--color-text-primary)}
+/* ---- colour ---- */
+#colour{margin-top:200px}
+.pal{display:grid;grid-template-columns:608px 608px;column-gap:24px;margin-top:64px}
+.half{position:relative;height:640px;border-radius:4px;overflow:hidden;background:var(--color-surface-placeholder)}
+.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.pal.open .half img{transform:none}
+.strips{position:absolute;left:0;right:0;bottom:0;height:100%;display:flex;transition:height 1.4s cubic-bezier(.7,0,.2,1) .9s}
+.pal.open .strips{height:176px}
+.sp{position:relative;flex:1;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pal.show .sp{transform:none}
+.sp p{position:absolute;left:16px;right:12px;bottom:16px;margin:0;font:400 13px/18px var(--font-sans)}
+.sp p b{display:block;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px;line-height:16px;margin-bottom:4px}
+.sp.lt{color:var(--color-text-primary)}
+.sp.dk{color:var(--color-text-on-inverse)}
+.cap{display:flex;justify-content:space-between;margin-top:20px}
+.cap .lb{font-size:13px}
+/* ---- grid ---- */
+#grid{margin:200px -80px 0;padding:120px 80px 120px;background:var(--color-surface-night);color:var(--color-text-on-inverse)}
+#grid .lb{color:var(--color-text-on-inverse-subtle)}
+.gw{display:flex;justify-content:space-between;align-items:flex-end;margin-top:64px}
+.dev{position:relative;overflow:hidden;border-radius:4px}
+.dev img{display:block;width:100%;height:100%;object-fit:cover}
+.cols{position:absolute;inset:0}
+.cols i{position:absolute;top:0;bottom:0;background:var(--color-map-route);opacity:.22;transform:scaleY(0);transform-origin:50% 0;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gw.show .cols i{transform:none}
+.gcap{margin-top:24px}
+.gcap b{display:block;font:500 20px/24px var(--font-sans);letter-spacing:0;text-transform:none;color:var(--color-text-on-inverse);margin-bottom:8px}
+/* ---- kit ---- */
+#kit{margin-top:200px;padding-bottom:160px}
+.kg{display:grid;grid-template-columns:repeat(3,397.33px);column-gap:24px;row-gap:24px;margin-top:64px}
+.kt{position:relative;height:328px;border-radius:4px;background:var(--color-surface-raised);padding:24px;display:flex;flex-direction:column;overflow:hidden}
+.kt.dk{background:var(--color-surface-night);color:var(--color-text-on-inverse)}
+.kt.md{color:var(--color-text-on-media)}
+.kt.md .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.kt.md .bgi.in{opacity:0}
+.kt.md.st1 .bgi.in{opacity:1}
+.kt.md::before{content:"";position:absolute;inset:0;background:var(--color-overlay-night-35);z-index:1}
+.kt>*:not(.bgi){position:relative;z-index:2}
+.kh{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:600 15px/20px var(--font-sans)}
+.kh small{font:400 13px/18px var(--font-sans);color:var(--color-text-tertiary)}
+.dk .kh small,.md .kh small{color:var(--color-text-on-inverse-subtle)}
+.ks{flex:1;display:grid;place-items:center}
+.chips{display:flex;gap:16px;margin:0;font:500 13px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase}
+.chips span{color:var(--color-text-disabled);transition:color .3s}
+.dk .chips span,.md .chips span{color:var(--color-text-on-inverse-subtle);opacity:.55;transition:opacity .3s}
+.chips span.on{color:var(--color-text-primary)}
+.dk .chips span.on,.md .chips span.on{color:var(--color-text-on-inverse);opacity:1}
+.chips span.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px}
+.ks .field{width:300px;margin:0}
+.ks .stepper{width:300px}
+.tot{display:flex;flex-direction:column;align-items:center;gap:20px}
+.tot .form-price{width:300px}
+.rt{display:flex;align-items:center;gap:20px;font:400 17px/26px var(--font-sans)}
+.btn,.round-toggle,.segment__item,.stepper__btn{pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path>
+  <path d="M19 12H5"></path></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path>
+  <path d="m12 5 7 7-7 7"></path></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path>
+  <path d="M8 10h8"></path>
+  <path d="M8 18h8"></path>
+  <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"></path>
+  <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"></path>
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"></path>
+  <path d="M12 4v6"></path>
+  <path d="M2 18h20"></path></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"></path>
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"></path>
+  <path d="M15 6v6"></path>
+  <path d="M2 12h19.6"></path>
+  <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+  <circle cx="7" cy="18" r="2"></circle>
+  <path d="M9 18h5"></path>
+  <circle cx="16" cy="18" r="2"></circle></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-chevrons-left" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"></path>
+  <path d="m18 17-5-5 5-5"></path></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <line x1="12" x2="12" y1="8" y2="12"></line>
+  <line x1="12" x2="12.01" y1="16" y2="16"></line></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <path d="m16 9-5.5 5.5L8 12"></path></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <path d="M12 6v6l4 2"></path></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+  <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+  <path d="M10 9H8"></path>
+  <path d="M16 13H8"></path>
+  <path d="M16 17H8"></path></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path>
+  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path>
+  <path d="M16 17h4"></path>
+  <path d="M4 13h4"></path></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+  <path d="M12 16v-4"></path>
+  <path d="M12 8h.01"></path></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+  <rect x="2" y="4" width="20" height="16" rx="2"></rect></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"></path>
+  <path d="M4 12h16"></path>
+  <path d="M4 19h16"></path></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6"></path>
+  <path d="m5.1 8-2.9-.8"></path>
+  <path d="m6 12-1.9 2"></path>
+  <path d="M7.2 2.2 8 5.1"></path>
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path>
+  <path d="M2 6h4"></path>
+  <path d="M2 10h4"></path>
+  <path d="M2 14h4"></path>
+  <path d="M2 18h4"></path>
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"></rect>
+  <rect x="5" y="3" width="5" height="18" rx="1"></rect></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"></path>
+  <path d="M12 5v14"></path></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"></path>
+  <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+  <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"></path>
+  <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"></path>
+  <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+  <path d="m21.854 2.147-10.94 10.939"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+  <path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+  <path d="M20 2v4"></path>
+  <path d="M22 4h-4"></path>
+  <circle cx="4" cy="20" r="2"></circle></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle>
+  <path d="M12 2v2"></path>
+  <path d="M12 20v2"></path>
+  <path d="m4.93 4.93 1.41 1.41"></path>
+  <path d="m17.66 17.66 1.41 1.41"></path>
+  <path d="M2 12h2"></path>
+  <path d="M20 12h2"></path>
+  <path d="m6.34 17.66-1.41 1.41"></path>
+  <path d="m19.07 4.93-1.41 1.41"></path></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+  <path d="M12 9v4"></path>
+  <path d="M12 17h.01"></path></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+  <path d="M7 2v20"></path>
+  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"></path>
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"></path>
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"></path></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path>
+  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path>
+  <path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path>
+  <path d="m6 6 12 12"></path></symbol></svg><div class="sheet">
+<div class="run"><span><i>03</i><span data-ru="Дизайн">Design</span></span><span data-ru="Дизайн-система">Design system</span></div>
+<div class="top"><h2 data-ru="Одна система, <em>две температуры.</em>">One system, <em>two temperatures.</em></h2>
+<p class="intro" data-ru="Всё ниже — код живого сайта: те же токены, классы шрифтов и компоненты, показанные с состояниями.">Everything below is the live site’s own code: the same tokens, type classes and components, shown with their states.</p></div>
+
+<section id="type"><div class="bhd"><p class="lb" data-ru="Шрифты">Type</p><p class="lb">Old Standard TT · Roboto Flex</p></div>
+<div class="stage" id="stg"><p class="ln a" aria-hidden="true"><span>Холод</span><span>снаружи.</span></p><p class="ln b" aria-hidden="true"><span>Тепло</span><span>внутри.</span></p>
+</div>
+<div class="smeta"><p class="lb"><span id="mv">Regular</span> · 400</p><p class="lb">Old Standard TT · 176 / 208</p></div>
+<div class="spec" id="spec">
+<div><p class="aa s">Аа</p><p class="fn">Old Standard TT</p><p class="fd" data-ru="Заголовки, крупные фразы, тихие акценты курсивом.">Headings, large phrases, quiet italic accents.</p>
+<p class="gl s">АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ<br>абвгдеёжзиклмнопрстуфхцчшщэюя 0123456789</p>
+<div class="rows">
+<div class="row"><span class="k" style="font:400 56px/56px var(--font-serif);letter-spacing:-.02em">Display</span><span class="v"><b>.t-display</b>132 / 132</span></div>
+<div class="row"><span class="k" style="font:400 40px/44px var(--font-serif)">Section</span><span class="v"><b>.t-section</b>72 / 72</span></div>
+<div class="row"><span class="k" style="font:italic 400 34px/39px var(--font-serif)">Lead</span><span class="v"><b>.t-lead</b>Italic 34 / 39</span></div>
+<div class="row"><span class="k" style="font:400 30px/38px var(--font-serif)">Question</span><span class="v"><b>.t-question</b>30 / 38</span></div>
+</div></div>
+<div><p class="aa r">Аа</p><p class="fn">Roboto Flex</p><p class="fd" data-ru="Интерфейс: программа, цены, формы и подписи.">Interface: programme, prices, forms and labels.</p>
+<p class="gl">АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ<br>абвгдеёжзиклмнопрстуфхцчшщэюя 0123456789</p>
+<div class="rows">
+<div class="row"><span class="k" style="font:600 24px/31px var(--font-sans)">Heading 2</span><span class="v"><b>.t-h2</b>600 · 24 / 31</span></div>
+<div class="row"><span class="k" style="font:400 20px/27px var(--font-sans)">Body large</span><span class="v"><b>.t-body-lg</b>400 · 20 / 27</span></div>
+<div class="row"><span class="k" style="font:400 17px/26px var(--font-sans)">Body</span><span class="v"><b>.t-body</b>400 · 17 / 26</span></div>
+<div class="row"><span class="k" style="font:600 14px/20px var(--font-sans);letter-spacing:.1em;text-transform:uppercase">Label</span><span class="v"><b>.t-label</b>600 · 14 · caps</span></div>
+</div></div></div></section>
+
+<section id="colour"><div class="bhd"><p class="lb" data-ru="Цвет">Colour</p><p class="lb" data-ru="Токены сайта">Site tokens</p></div>
+<h3 class="h3" data-ru="Снаружи — холод. <em>Внутри — тепло.</em>">Cold outside. <em>Warm inside.</em></h3>
+<div class="pal" id="pal">
+<div><div class="half"><img src="../a/ds2/outside.jpg" alt="The mountains outside: the cold half of the palette"><div class="strips">
+<div class="sp dk" style="background:var(--color-surface-night);transition-delay:0s"><p><b>Night</b>#0D1112</p></div>
+<div class="sp dk" style="background:var(--color-text-primary);transition-delay:.08s"><p><b>Text</b>#242B2D</p></div>
+<div class="sp dk" style="background:var(--color-action-primary-bg);transition-delay:.16s"><p><b>Action</b>#29495C</p></div>
+<div class="sp lt" style="background:var(--color-border-strong);transition-delay:.24s"><p><b>Border</b>#B9B4AA</p></div>
+<div class="sp lt" style="background:var(--color-surface-page);transition-delay:.32s"><p><b>Page</b>#F3F1EC</p></div>
+</div></div><div class="cap"><p class="lb" data-ru="Снаружи">Outside</p><p class="lb" data-ru="Фон, текст, действия">Page, text, actions</p></div></div>
+<div><div class="half"><img src="../a/ds2/inside.jpg" alt="The lodge inside: the warm half of the palette"><div class="strips">
+<div class="sp lt" style="background:var(--color-surface-warm);transition-delay:.4s"><p><b>Warm</b>#F3E6D6</p></div>
+<div class="sp lt" style="background:var(--color-surface-warm-strong);transition-delay:.48s"><p><b>Warm strong</b>#EAD3BA</p></div>
+<div class="sp lt" style="background:var(--color-map-route);transition-delay:.56s"><p><b>Route</b>#C08C69</p></div>
+<div class="sp dk" style="background:var(--color-text-warm);transition-delay:.64s"><p><b>Text warm</b>#8F4A1C</p></div>
+</div></div><div class="cap"><p class="lb" data-ru="Внутри">Inside</p><p class="lb" data-ru="Даты, маршрут, акценты">Dates, route, accents</p></div></div>
+</div></section>
+
+<section id="grid"><div class="bhd"><p class="lb" data-ru="Сетка">Grid</p><p class="lb" data-ru="Колонки сайта">Site columns</p></div>
+<h3 class="h3" data-ru="Двенадцать колонок, <em>потом четыре.</em>">Twelve columns, <em>then four.</em></h3>
+<div class="gw" id="gw">
+<div><div class="dev" style="width:880px;height:550px"><img src="../a/ds2/d-program.jpg" alt="Programme on the live site at 1440 px"><div class="cols" id="cd"></div></div>
+<p class="lb gcap"><b data-ru="Десктоп — 1440 px">Desktop — 1440 px</b><span data-ru="12 колонок · поля 64 · промежуток 24">12 columns · margins 64 · gutter 24</span></p></div>
+<div><div class="dev" style="width:254px;height:550px"><img src="../a/ds2/m-program.jpg" alt="Programme on the live site at 390 px"><div class="cols" id="cm"></div></div>
+<p class="lb gcap"><b data-ru="Телефон — 390 px">Mobile — 390 px</b><span data-ru="4 колонки · 20 · 16">4 columns · 20 · 16</span></p></div>
+</div></section>
+
+<section id="kit"><div class="bhd"><p class="lb" data-ru="Компоненты">Interface kit</p><p class="lb" data-ru="Состояния в цикле">States on a loop</p></div>
+<h3 class="h3" data-ru="Каждый компонент <em>показывает, что с ним можно сделать.</em>">Each component <em>shows what it can do.</em></h3>
+<div class="kg" id="kg">
+<div class="kt" data-k="btn"><p class="kh"><span data-ru="Основная кнопка">Primary button</span><small>action/primary</small></p>
+<div class="ks"><button class="btn btn--primary" type="button" tabindex="-1">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="chips"><span>default</span><span>hover</span><span>focus</span></p></div>
+<div class="kt md" data-k="seg"><img class="bgi" src="../a/ds2/outside.jpg" alt=""><img class="bgi in" src="../a/ds2/inside.jpg" alt=""><p class="kh"><span data-ru="Снаружи / внутри">Outside / inside</span><small>segment · glass</small></p>
+<div class="ks"><div class="glass segment" role="group" aria-label="Что показать в кадре"><button class="segment__item" type="button" tabindex="-1" aria-pressed="true">Снаружи</button><button class="segment__item" type="button" tabindex="-1" aria-pressed="false">Внутри</button></div></div><p class="chips"><span>outside</span><span>inside</span></p></div>
+<div class="kt dk on-dark" data-k="dark"><p class="kh"><span data-ru="На видео">On the film</span><small>on-dark</small></p>
+<div class="ks"><button class="btn btn--on-dark" type="button" tabindex="-1">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div><p class="chips"><span>default</span><span>hover</span><span>focus</span></p></div>
+<div class="kt" data-k="step"><p class="kh"><span data-ru="Счётчик и итог">Stepper and total</span><small>form-price</small></p>
+<div class="ks"><div class="tot"><div class="stepper" role="group"><button class="stepper__btn" type="button" tabindex="-1" disabled><svg class="icon icon--20" aria-hidden="true"><use href="#i-minus"></use></svg></button><output class="stepper__value">1 человек</output><button class="stepper__btn" type="button" tabindex="-1"><svg class="icon icon--20" aria-hidden="true"><use href="#i-plus"></use></svg></button></div>
+<div class="form-price"><span class="form-price__label"><span class="pl">Итого за одного</span><small>72&nbsp;000 ₽ за человека</small></span><span class="form-price__value"><span class="pv">72&nbsp;000</span> ₽</span></div></div></div><p class="chips"><span data-ru="1 гость">1 guest</span><span data-ru="2 гостя">2 guests</span></p></div>
+<div class="kt" data-k="field"><p class="kh"><span data-ru="Поле">Field</span><small>border/field · error</small></p>
+<div class="ks"><div class="field"><label class="field__label">Имя*</label><input class="field__input" type="text" tabindex="-1" placeholder="Как к вам обращаться" aria-hidden="true"><p class="field__error" hidden><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"></use></svg>Укажите имя</p></div></div><p class="chips"><span>default</span><span>focus</span><span>error</span></p></div>
+<div class="kt" data-k="rt"><p class="kh"><span data-ru="Раскрытие">Disclosure</span><small>round-toggle</small></p>
+<div class="ks"><div class="rt"><button class="round-toggle" type="button" tabindex="-1" aria-expanded="false"><svg class="icon icon--24 icon-plus" aria-hidden="true"><use href="#i-plus"></use></svg><svg class="icon icon--24 icon-minus" aria-hidden="true"><use href="#i-minus"></use></svg></button><span>Что входит в стоимость</span></div></div><p class="chips"><span>closed</span><span>hover</span><span>open</span></p></div>
+</div></section>
+</div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Q=new URLSearchParams(location.search),FR=Q.has('still');
+const once=(el,fn,th=.25)=>{if(FR||reduce){fn();return}const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();fn()}},{threshold:th});io.observe(el)};
+const vis=(el,on,off)=>{if(FR||reduce)return;new IntersectionObserver(es=>es[0].isIntersecting?on():off(),{threshold:.15}).observe(el)};
+// type
+const stg=document.getElementById('stg'),mv=document.getElementById('mv');let tT=null;
+const flip=()=>{stg.classList.toggle('flip');mv.style.opacity=0;setTimeout(()=>{mv.textContent=stg.classList.contains('flip')?'Italic':'Regular';mv.style.opacity=1},300)};
+vis(stg,()=>{if(!tT)tT=setInterval(flip,3200)},()=>{clearInterval(tT);tT=null});
+once(document.getElementById('spec'),()=>{const r=[...document.querySelectorAll('.row')];r.forEach((e,i)=>e.style.transitionDelay=(i%4)*.1+(i>3?.05:0)+'s');document.getElementById('spec').classList.add('in')});
+// colour
+const pal=document.getElementById('pal');
+once(pal,()=>{pal.classList.add('show');setTimeout(()=>pal.classList.add('open'),FR||reduce?0:900)},.3);
+// grid
+const mk=(el,W,m,g,n,s)=>{const cw=(W-2*m-(n-1)*g)/n;for(let i=0;i<n;i++){const c=document.createElement('i');c.style.left=(m+i*(cw+g))*s+'px';c.style.width=cw*s+'px';c.style.transitionDelay=i*.06+'s';el.appendChild(c)}};
+mk(document.getElementById('cd'),1440,64,24,12,880/1440);mk(document.getElementById('cm'),390,20,16,4,254/390);
+once(document.getElementById('gw'),()=>document.getElementById('gw').classList.add('show'),.3);
+// kit
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0');
+const K={
+ btn:(t,s)=>{const b=t.querySelector('.btn');b.classList.toggle('is-hover',s===1);b.classList.toggle('is-focus',s===2)},
+ dark:(t,s)=>{const b=t.querySelector('.btn');b.classList.toggle('is-hover',s===1);b.classList.toggle('is-focus',s===2)},
+ seg:(t,s)=>{const it=t.querySelectorAll('.segment__item');it[0].setAttribute('aria-pressed',s===0);it[1].setAttribute('aria-pressed',s===1);t.classList.toggle('st1',s===1)},
+ step:(t,s)=>{const v=t.querySelector('.stepper__value'),b=t.querySelectorAll('.stepper__btn'),pl=t.querySelector('.pl'),pv=t.querySelector('.pv');
+   v.textContent=s?'2 человека':'1 человек';b[0].disabled=!s;pl.textContent=s?'Итого за двоих':'Итого за одного';
+   const a=s?72000:144000,z=s?144000:72000;if(FR||reduce){pv.textContent=fmt(z);return}const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/700),e=1-Math.pow(1-p,3);pv.textContent=fmt(Math.round((a+(z-a)*e)/1000)*1000);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
+ field:(t,s)=>{const f=t.querySelector('.field'),i=t.querySelector('.field__input'),e=t.querySelector('.field__error');i.classList.toggle('is-focus',s===1);f.classList.toggle('is-error',s===2);e.hidden=s!==2;s===2?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')},
+ rt:(t,s)=>{const b=t.querySelector('.round-toggle');b.classList.toggle('is-hover',s===1);b.setAttribute('aria-expanded',s===2)}
+};
+document.querySelectorAll('.kt').forEach((t,ti)=>{const fn=K[t.dataset.k],ch=[...t.querySelectorAll('.chips span')],n=ch.length;let s=0,tm=null;
+ const go=v=>{s=v;fn(t,s);ch.forEach((c,i)=>c.classList.toggle('on',i===s))};go(Q.has('s')?Math.min(+Q.get('s'),n-1):0);
+ vis(t,()=>{if(!tm)setTimeout(()=>{if(!tm)tm=setInterval(()=>go((s+1)%n),1600)},ti*220)},()=>{clearInterval(tm);tm=null})});
+// language
+const els=[...document.querySelectorAll('[data-ru]')];els.forEach(e=>e.dataset.en=e.innerHTML);
+function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.en)}
+addEventListener('message',e=>{if(e.data==='ru'||e.data==='en')setLang(e.data)});try{if(localStorage.getItem('altai-case-lang')==='ru')setLang('ru')}catch(e){}
+</script></body></html>
