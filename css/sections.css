@@ -959,19 +959,30 @@ body { overflow-x: clip; }
 .info-modal__head .t-label-sm { margin: 0 0 var(--space-2); color: var(--color-text-secondary); }
 .info-modal__body { padding: var(--space-8) var(--space-10); }
 .info-modal__body .cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
-.info-modal__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0 var(--space-10) var(--space-10); }
-.memo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-10); }
+.info-modal__actions { position: sticky; bottom: -48px; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4) var(--space-10) var(--space-6); background: var(--color-surface-page); border-top: 1px solid var(--color-border-default); }
+.memo { display: block; column-count: 2; column-gap: var(--space-10); }
+.memo__sec { break-inside: avoid; margin-bottom: var(--space-8); }
+.memo__sec:nth-child(3) { break-after: column; }
 .memo__sec { display: flex; flex-direction: column; gap: var(--space-3); }
+.memo__sec:last-child, .memo__sec:nth-child(3) { margin-bottom: 0; }
 .memo__title { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; font-size: 20px; line-height: 1.3; }
-.memo__list { display: flex; flex-direction: column; gap: var(--space-2); padding-left: 20px; list-style: disc; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
+.memo__list { display: flex; flex-direction: column; gap: var(--space-3); padding-left: 0; list-style: none; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
 .memo__list a { color: var(--color-text-link); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) {
   .modal .info-modal { width: 100%; }
   .info-modal__head { top: 0; padding: 24px 20px 16px; }
   .info-modal__body { padding: 24px 20px; }
-  .info-modal__body .cost-grid, .memo { grid-template-columns: 1fr; gap: 28px; }
-  .info-modal__actions { padding: 0 20px 32px; }
+  .info-modal__body .cost-grid { grid-template-columns: 1fr; gap: 28px; }
+  .memo { display: flex; flex-direction: column; gap: var(--space-8); column-count: auto; }
+  .memo__sec { order: var(--o); margin-bottom: 0; break-after: auto !important; }
+  .info-modal__actions { bottom: 0; padding: 16px 20px 24px; }
   .hero__links { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (min-width: 600px) and (max-width: 1100px) {
+  .memo { display: block; column-count: 2; column-gap: var(--space-6); }
+  .memo__sec { margin-bottom: var(--space-8); }
+  .memo__sec:nth-child(3) { break-after: column !important; margin-bottom: 0; }
+  .memo__sec:last-child { margin-bottom: 0; }
 }
 /* Уровень сложности прогулки */
 .level { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 4px; font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
