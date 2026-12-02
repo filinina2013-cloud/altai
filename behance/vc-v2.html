@@ -52,14 +52,16 @@ html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden;color:#2
 .phn{width:260px;aspect-ratio:390/844;border-radius:28px;overflow:hidden;background:#dedad2;box-shadow:0 2px 8px rgba(13,17,18,.06)}
 .phn:nth-child(4n+2),.phn:nth-child(4n+4){transform:translateY(120px)}
 .phn img,.phn video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-#sR{padding:160px 80px 160px}
-#sR .rlb{margin:0;text-align:center;font:500 14px/16px RF;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
-#sR .rrow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:80px}
+#sR{padding:80px 80px 80px}
+#sR .rlb{margin:0;font:500 13px/15px RF;letter-spacing:.08em;text-transform:uppercase;color:#5e6466}
+#sR .rh{margin:20px 0 0;font:400 72px/89px OS,serif;color:#242b2d}
+#sR .rh em{font-style:italic;color:#8f4a1c}
+#sR .rrow{display:flex;gap:36px;align-items:flex-end;margin-top:53px}
 #sR .rd{margin:0;opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 #sR .rd:nth-child(2){transition-delay:.12s}#sR .rd:nth-child(3){transition-delay:.24s}
 #sR.in .rd{opacity:1;transform:none}
-#sR .rd img{display:block;width:100%;height:400px;object-fit:cover;border-radius:4px;background:#e2dfd8}
-#sR figcaption{margin-top:40px;padding-top:20px;border-top:1px dotted #b9b4aa!important;font:500 20px/24px RF;color:#242b2d}
+#sR .rd img{display:block;width:100%;object-fit:cover;border-radius:0;background:#e2dfd8}
+#sR figcaption{margin-top:40px;padding-top:20px;border-top:1px dotted #b9b4aa!important;font:500 20px/23px RF;color:#242b2d}
 @media (prefers-reduced-motion:reduce){#sR .rd{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <header class="hd"><div class="run"><span>03 / <span data-ru="Дизайн">Design</span></span><span data-ru="Интерфейс в работе">The interface in use</span></div>
@@ -71,7 +73,7 @@ html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden;color:#2
 
 <section class="sec pad"><div class="sh"><div><p class="lb" data-ru="Программа">Programme</p><h3 data-ru="Пять дней. <em>Свой ритм.</em>">Five days. <em>Your own rhythm.</em></h3></div></div>
 <div class="frm"><div class="bar"><span>altai-vnutri.ru</span></div><video class="lv " src="a/iu/prog.mp4" poster="a/iu/prog.jpg" muted playsinline loop preload="metadata" aria-label="Outside and inside switch, programme and day chapters"></video></div>
-<div class="tags"><p class="cap" data-ru="Снаружи / внутри">Outside / inside</p><p class="cap" data-ru="Главы дней">Day chapters</p><p class="cap" data-ru="По желанию">Optional, marked</p></div></section>
+</section>
 
 <section class="sec photo form"><img class="bgp" src="a/iu/bg-lake.jpg" alt=""><div class="sh" style="position:relative"><div><p class="lb" data-ru="Цена и заявка">Price and request</p><h3 data-ru="Полная цена — <em>до заявки.</em>">The full price, <em>before the request.</em></h3></div></div>
 <div class="scr"><div class="bar"><span>altai-vnutri.ru</span></div><video class="lv " src="a/iu/form-flow.mp4" poster="a/iu/form-flow.jpg" muted playsinline loop preload="metadata" aria-label="Filling in the request form: errors, guests, total and the sent state"></video></div>
@@ -81,11 +83,11 @@ html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden;color:#2
 <div class="scene"><img src="a/iu/phone-scene-1600.jpg" alt="Participant guide open on a phone on a knitted blanket by a window"><figure><img src="a/iu/memo-light.jpg" alt="Participant guide, light theme"><figcaption class="cap" data-ru="Светлая тема">Light theme</figcaption></figure><figure><img src="a/iu/memo-dark.jpg" alt="Participant guide, dark theme"><figcaption class="cap" data-ru="Тёмная тема">Dark theme</figcaption></figure></div></section>
 
 <section class="sec pad"><div class="sh"><div><p class="lb" data-ru="Телефон">Mobile</p><h3 data-ru="Тот же путь — <em>на ладони.</em>">The same route, <em>in one hand.</em></h3></div></div>
-<div class="wall"><div class="phn"><img src="a/vc/m-menu.jpg" alt="Menu on a phone"></div><div class="phn"><img src="a/iu/m-team.jpg" alt="Team on a phone"></div><div class="phn"><img src="a/vc/m-trip.jpg" alt="About the trip on a phone"></div><div class="phn"><video class="lv " src="a/iu/m-prog.mp4" poster="a/iu/m-prog.jpg" muted playsinline loop preload="metadata" aria-label="Programme and day chapters on a phone"></video></div><div class="phn"><img src="a/vc/m-faq.jpg" alt="Questions and answers on a phone"></div><div class="phn"><img src="a/vc/m-book.jpg" alt="Request form on a phone"></div><div class="phn"><video class="lv " src="a/iu/m-memo.mp4" poster="a/iu/m-memo.jpg" muted playsinline loop preload="metadata" aria-label="Participant guide on a phone"></video></div><div class="phn"><img src="a/vc/m-memo-dark-s0.jpg" alt="Participant guide, dark theme, on a phone"></div></div></section>
-<section class="bl light" id="sR"><p class="rlb" data-ru="Адаптив">Responsive</p><div class="rrow">
-<figure class="rd" style="width:640px"><img src="a/vc/d-hero-r.jpg" alt="First screen of the live site at 1440 px" width="640" height="400"><figcaption data-ru="Десктоп — 1440 px">Desktop — 1440 px</figcaption></figure>
-<figure class="rd" style="width:300px"><img src="a/vc/t-hero-r.jpg" alt="First screen of the live site at 768 px" width="300" height="400"><figcaption data-ru="Планшет — 768 px">Tablet — 768 px</figcaption></figure>
-<figure class="rd" style="width:185px"><img src="a/vc/m-hero-r.jpg" alt="First screen of the live site at 390 px" width="185" height="400"><figcaption data-ru="Телефон — 390 px">Mobile — 390 px</figcaption></figure>
+<div class="wall"><div class="phn"><video class="lv " src="a/iu/m-menu-v.mp4" poster="a/iu/m-menu-v.jpg" muted playsinline loop preload="metadata" aria-label="Menu opening on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-team-v.mp4" poster="a/iu/m-team-v.jpg" muted playsinline loop preload="metadata" aria-label="Swiping through the team on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-trip-v.mp4" poster="a/iu/m-trip-v.jpg" muted playsinline loop preload="metadata" aria-label="Outside and inside switch on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-prog.mp4" poster="a/iu/m-prog.jpg" muted playsinline loop preload="metadata" aria-label="Programme and day chapters on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-faq-v.mp4" poster="a/iu/m-faq-v.jpg" muted playsinline loop preload="metadata" aria-label="Questions opening on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-book-v.mp4" poster="a/iu/m-book-v.jpg" muted playsinline loop preload="metadata" aria-label="Filling in the request form on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-memo.mp4" poster="a/iu/m-memo.jpg" muted playsinline loop preload="metadata" aria-label="Participant guide on a phone"></video></div><div class="phn"><video class="lv " src="a/iu/m-memodark-v.mp4" poster="a/iu/m-memodark-v.jpg" muted playsinline loop preload="metadata" aria-label="Participant guide switching to dark on a phone"></video></div></div></section>
+<section class="bl light" id="sR"><p class="rlb" data-ru="Адаптив / ALTAI">Responsive / ALTAI</p><h3 class="rh" data-ru="Одно путешествие. <em>Любой экран.</em>">One journey. <em>Every screen.</em></h3><div class="rrow">
+<figure class="rd" style="width:650px"><img src="a/fg/r-desktop.jpg" alt="First screen of the live site at 1440 px" width="650" height="406" style="height:406px"><figcaption data-ru="Десктоп — 1440 px">Desktop — 1440 px</figcaption></figure>
+<figure class="rd" style="width:340px"><img src="a/fg/r-tablet.jpg" alt="First screen of the live site at 768 px" width="340" height="426" style="height:426px"><figcaption data-ru="Планшет — 768 px">Tablet — 768 px</figcaption></figure>
+<figure class="rd" style="width:178px"><img src="a/fg/r-mobile.jpg" alt="First screen of the live site at 390 px" width="178" height="346" style="height:346px"><figcaption data-ru="Телефон — 390 px">Mobile — 390 px</figcaption></figure>
 </div></section>
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,FR=new URLSearchParams(location.search).has('still');
