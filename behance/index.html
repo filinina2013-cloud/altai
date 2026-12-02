@@ -99,18 +99,22 @@ h1,h2,h3,h4{margin:0;font-weight:400}
 #opening .tag.t1{left:96px} #opening .tag.t2{left:1090px;width:232px;text-align:right}
 
 /* ============ S02 overview · B1 immersive editorial (grid 1400 / 80 / 24, 8px baseline) ============ */
-#overview{background:#f3f1ec;height:1080px}
-#overview .run{padding:48px 80px 0}
+#overview{background:#f3f1ec;height:1040px}
+#overview .run{padding:80px 80px 0;font:600 14px/20px RF;letter-spacing:.06em;color:#242b2d;opacity:1}
+#overview .run b{font:inherit;margin:0}
+#overview .notch{position:absolute;left:915px;top:528px;width:308px;height:232px;background:#f3f1ec}
 #overview figure{position:absolute;overflow:hidden}
 #overview figure img{width:100%;height:100%;object-fit:cover}
-#overview .frameline{outline:8px solid #f3f1ec}
+#overview .frameline{outline:0}
 #overview h2{position:absolute;white-space:nowrap;font-family:OS,serif;font-weight:400;letter-spacing:-.015em;color:var(--ink)}
 #overview h2 em{font-style:italic;color:var(--larch)} /* color/text/warm #8f4a1c */
 #overview .desc{position:absolute;font:400 22px/1.5 RF;color:var(--ink)}
-#overview .strip{position:absolute;left:80px;width:1240px;margin:0;display:grid;grid-template-columns:repeat(2,608px);grid-auto-flow:column;grid-template-rows:repeat(3,auto);column-gap:24px;row-gap:20px}
-#overview .strip div{display:grid;grid-template-columns:186.67px 1fr;column-gap:24px;align-items:baseline}
-#overview .strip dt{margin:0;font:400 16px/24px RF;color:var(--ink-3)}
-#overview .strip dd{margin:0;font:400 20px/28px RF;color:var(--ink)}
+#overview .strip{position:absolute;left:80px;width:1240px;margin:0;display:grid;grid-template-columns:412px 450px 378px;grid-auto-flow:column;grid-template-rows:repeat(2,29px);row-gap:30px}
+#overview .strip div{display:grid;grid-template-columns:102px 1fr;align-items:baseline}
+#overview .strip div:nth-child(3),#overview .strip div:nth-child(4){grid-template-columns:100px 1fr}
+#overview .strip div:nth-child(5),#overview .strip div:nth-child(6){grid-template-columns:139px 1fr}
+#overview .strip dt{margin:0;font:400 17px/24.65px RF;color:#4f5557}
+#overview .strip dd{margin:0;font:400 20px/29px RF;color:var(--ink)}
 
 /* ============ S03 chapter opener ============ */
 .opener{height:900px;color:var(--on)}
@@ -266,14 +270,14 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
 
 <!-- S02 · Overview (B1 · Immersive editorial) -->
 <section class="spread" id="overview" aria-label="About the project">
-  <div class="run lab"><span><b>01</b><span data-ru="О проекте">About the project</span></span><span>ALTAI · 2026</span></div>
-  <figure class="rv" style="left:0;top:160px;width:372px;height:592px"><img src="a/hero.jpg" alt="Snowy peaks of Altai" style="object-position:38% 50%"></figure>
-  <h2 class="rv d1" style="left:396px;top:200px;width:632px;font-size:54px;line-height:1.16;text-align:center" data-ru="Зимняя поездка на Алтай,<br><em>от первого сомнения</em><br>до места встречи">A winter journey to Altai,<br><em>from the first doubt</em><br>to the meeting point</h2>
-  <p class="desc rv d2" style="left:501.33px;top:472px;width:397.33px;text-align:center;font-size:21px" data-ru="Перед поездкой людям нужно понять, подходит ли им формат: нагрузка, условия, команда и полный бюджет. После записи задача меняется — быстро найти встречу, контакты и список вещей. ALTAI объединяет эти два сценария.">Before a trip, people need to know whether the format suits them: the load, the conditions, the team and the full budget. After booking, the task changes: find the meeting point, contacts and packing list fast. ALTAI brings both into one product.</p>
-  <p class="rv d2" id="origin-line" style="position:absolute;left:501.33px;top:720px;width:397.33px;margin:0;text-align:center;font:400 15px/24px RF;color:var(--ink-3)" data-ru="Проект появился в 2024 году как коммерческая памятка для участников. В 2026 году я самостоятельно переосмыслила его как сайт поездки со встроенной памяткой.">Originally created in 2024 as a commercial participant guide, ALTAI was independently reimagined in 2026 as a travel website with an integrated participant guide.</p>
-  <figure class="rv d2" style="left:1028px;top:160px;width:372px;height:440px"><img src="a/trip-inside.jpg" alt="Evening by the fire at the base" style="object-position:28% 50%"></figure>
-  <figure class="rv d3 frameline" style="left:922.67px;top:536px;width:292px;height:216px"><img src="a/vf15.jpg" alt="Tea poured at a low table" style="object-position:50% 50%"></figure>
-  <dl class="strip rv" style="top:848px">
+  <div class="run lab"><span><b>01 / </b><span data-ru="О проекте">About the project</span></span><span>ALTAI · 2026</span></div>
+  <figure class="rv" style="left:0;top:192px;width:372px;height:593px"><img src="a/hero.jpg" alt="Snowy peaks of Altai" style="object-position:38% 50%"></figure>
+  <h2 class="rv d1" style="left:395px;top:240px;width:611px;font-size:53.94px;line-height:61px;letter-spacing:0;text-align:center" data-ru="Зимняя поездка на Алтай,<br><em>от первого сомнения</em><br>до места встречи">A winter journey to Altai,<br><em>from the first doubt</em><br>to the meeting point</h2>
+  <p class="desc rv d2" style="left:500px;top:501px;width:400px;text-align:center;font-size:20px;line-height:29px" data-ru="Перед поездкой людям нужно понять, подходит ли им формат: нагрузка, условия, команда и полный бюджет. После записи задача меняется — быстро найти встречу, контакты и список вещей. ALTAI объединяет эти два сценария.">Before a trip, people need to know whether the format suits them: the load, the conditions, the team and the full budget. After booking, the task changes: find the meeting point, contacts and packing list fast. ALTAI brings both into one product.</p>
+  <p class="rv d2" id="origin-line" style="position:absolute;left:500px;top:712px;width:400px;margin:0;text-align:center;font:400 15px/24px RF;color:#5e6466" data-ru="Проект появился в 2024 году как коммерческая памятка для участников. В 2026 году я самостоятельно переосмыслила его как сайт поездки со встроенной памяткой.">Originally created in 2024 as a commercial participant guide, ALTAI was independently reimagined in 2026 as a travel website with an integrated participant guide.</p>
+  <figure class="rv d2" style="left:1028px;top:192px;width:372px;height:440px"><img src="a/trip-inside.jpg" alt="Evening by the fire at the base" style="object-position:28% 50%"></figure>
+  <div class="notch rv d3" aria-hidden="true"></div><figure class="rv d3 frameline" style="left:923px;top:568px;width:292px;height:216px"><img src="a/vf15.jpg" alt="Tea poured at a low table" style="object-position:50% 50%"></figure>
+  <dl class="strip rv" style="top:872px">
     <div><dt data-ru="Тип">Type</dt><dd data-ru="Самостоятельный UX/UI-концепт">Self-initiated UX/UI concept</dd></div>
     <div><dt data-ru="Основа">Origin</dt><dd data-ru="Коммерческая памятка, 2024">Commercial guide, 2024</dd></div>
     <div><dt data-ru="Роль">Role</dt><dd data-ru="Исследование, UX, UI, дизайн-система">Research, UX, UI, design system</dd></div>
@@ -294,12 +298,12 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
   <video src="a/ds-pool2.mp4" poster="a/ds-pool2-poster.jpg" muted playsinline loop autoplay preload="auto" style="position:absolute;left:0;top:0;width:1400px;height:720px;display:block"></video>
   <p style="position:absolute;left:396px;top:234px;margin:0;font:italic 400 24px/1 OS,serif;color:#ffffff">02</p>
   <h2 class="dsh" style="position:absolute;left:396px;top:264px;margin:0;font:400 72px/80px OS,serif;letter-spacing:-.015em;white-space:nowrap;color:#ffffff" data-ru="Исследование <em>и стратегия</em>">Discovery <em>&amp; Strategy</em></h2>
-  <p style="position:absolute;left:817.33px;top:472px;width:292px;margin:0;font:400 18px/28px RF,system-ui,sans-serif;color:#ffffff" data-ru="Прежде чем рисовать экраны, я разобралась, что люди проверяют перед групповой поездкой — и что им нужно уже после брони.">Before designing screens, I looked at what people check before a group trip — and what they still need once they have booked.</p>
+  <p style="position:absolute;left:700px;top:462px;width:285px;margin:0;font:400 18px/28px RF,system-ui,sans-serif;color:#ffffff" data-ru="Прежде чем рисовать экраны, я разобралась, что люди проверяют перед групповой поездкой — и что им нужно уже после брони.">Before designing screens, I looked at what people check before a group trip — and what they still need once they have booked.</p>
 </section>
 
 <!-- S04 · Challenge & Goals — C1 Editorial Statement (approved 25 Nov, static) -->
 <section class="spread" id="challenge" aria-label="Challenge and goals: easy to want, hard to picture" style="background:#f3f1ec">
-  <iframe src="challenge-live.html?v=11301235" title="Challenge and goals" scrolling="no" style="position:static;display:block;width:1400px;height:2367px;border:0"></iframe>
+  <iframe src="challenge-live.html?v=11301700" title="Challenge and goals" scrolling="no" style="position:static;display:block;width:1400px;height:2190px;border:0"></iframe>
 </section>
 
 <!-- S05 · Research — unified video: 5 / 28 / 5 + research folder (7 s, 1400×1064; plays once when in view, holds the final frame) -->
@@ -307,29 +311,29 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
   <video src="a/research.mp4?v=11301000" poster="a/research-final.jpg?v=11301000" muted playsinline preload="auto" style="display:block;width:1400px;height:1064px"></video>
 </section>
 <section class="spread" id="interviews" aria-label="User interviews: five interviews, five different stories" style="background:#fafaf8">
-  <iframe src="u1r2-anim.html?pub&v=11271608" title="User interviews: five interviews, five different stories" scrolling="no" style="display:block;width:1400px;height:1224px;border:0"></iframe>
-  <iframe src="interviews-ctx.html?v=11301030" title="After the trip, and two traveller contexts" scrolling="no" style="display:block;width:1400px;height:768px;border:0"></iframe>
+  <iframe src="u1r2-anim.html?pub&v=11301700" title="User interviews: five interviews, five different stories" scrolling="no" style="display:block;width:1400px;height:1200px;border:0"></iframe>
+  <iframe src="interviews-ctx.html?v=11301700" title="After the trip, and two traveller contexts" scrolling="no" style="display:block;width:1400px;height:768px;border:0"></iframe>
 </section>
 
 <!-- S05b · Traveller jobs (split from section 07, 27 Nov; static 1400×960) -->
 <section class="spread" id="jobs" aria-label="Traveller jobs" style="background:#f3f1ec">
-  <iframe src="jobs-v2.html?v=11301030" title="Four jobs behind one trip" scrolling="no" style="display:block;width:1400px;height:960px;border:0"></iframe>
+  <iframe src="jobs-v2.html?v=11301700" title="Four jobs behind one trip" scrolling="no" style="display:block;width:1400px;height:840px;border:0"></iframe>
 </section>
 
 <!-- S05c · Competitive analysis — own screen, accent on "What the price includes" (27 Nov; static 1400×960) -->
 <section class="spread" id="competitive" aria-label="Competitive analysis: the facts are there, finding them is the design task" style="background:#f3f1ec">
-  <iframe src="comp-v2.html?v=11301030" title="Competitive analysis" scrolling="no" style="display:block;width:1400px;height:1152px;border:0"></iframe>
+  <iframe src="comp-v2.html?v=11301700" title="Competitive analysis" scrolling="no" style="display:block;width:1400px;height:1048px;border:0"></iframe>
 </section>
 
 <!-- S05d · Four decisions from the pages — own section on surface/warm, the pause in the middle of the chapter (27 Nov) -->
 <section class="spread" id="decisions" aria-label="Four decisions from the competitor pages" style="background:#fafaf8">
-  <iframe src="decisions.html?v=11301030" title="Four decisions from the pages" scrolling="no" style="display:block;width:1400px;height:984px;border:0"></iframe>
+  <iframe src="decisions.html?v=11301700" title="Four decisions from the pages" scrolling="no" style="display:block;width:1400px;height:864px;border:0"></iframe>
 </section>
 
 <!-- S06 · Customer journey — approved video (19.9 s, 1400×804; plays once when in view, holds the final frame) -->
 <section class="spread" id="cjm" aria-label="Customer journey and two journeys" style="background:#f3f1ec;padding-bottom:0">
   <video src="a/cjm.mp4" poster="a/cjm-final.jpg" muted playsinline preload="auto" style="display:block;width:1400px;height:804px"></video>
-  <iframe src="cjm-journeys.html?v=11301030" title="Two journeys: before and after booking" scrolling="no" style="display:block;width:1400px;height:280px;border:0"></iframe>
+  <iframe src="cjm-journeys.html?v=11301700" title="Two journeys: before and after booking" scrolling="no" style="display:block;width:1400px;height:252px;border:0"></iframe>
 </section>
 <!-- S06b · Traveller contexts — moved under User interviews (27 Nov) -->
 
@@ -350,9 +354,9 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
 <!-- S09a · Chapter 03 opener — window footage 6984872 (Anna, 27 Nov), 9.5 s, plays once when in view, holds the last frame; text on the bright window, text/primary -->
 <section class="spread" id="ch3" aria-label="Chapter 03 · Design" style="position:relative;height:720px;overflow:hidden;background:#f3f1ec">
   <video src="a/ch3-window.mp4" poster="a/ch3-window-poster.jpg" muted playsinline preload="auto" style="position:absolute;left:0;top:0;width:1400px;height:720px;display:block"></video>
-  <p style="position:absolute;left:817.33px;top:122px;margin:0;font:italic 400 24px/1 OS,serif;color:#242b2d">03</p>
-  <h2 class="dsh" style="position:absolute;left:817.33px;top:152px;margin:0;font:400 72px/80px OS,serif;letter-spacing:-.015em;white-space:nowrap;color:#242b2d" data-ru="Дизайн">Design</h2>
-  <p style="position:absolute;left:817.33px;top:264px;width:502.67px;margin:0;font:400 18px/28px RF,system-ui,sans-serif;color:#242b2d" data-ru="От структуры к экранам: как складывался блок программы и визуальный язык вокруг него.">From structure to screens: how the programme block took shape, and the visual language around it.</p>
+  <p style="position:absolute;left:899px;top:126px;margin:0;font:italic 400 24px/1 OS,serif;color:#242b2d">03</p>
+  <h2 class="dsh" style="position:absolute;left:899px;top:156px;margin:0;font:400 72px/80px OS,serif;letter-spacing:-.015em;white-space:nowrap;color:#242b2d" data-ru="Дизайн">Design</h2>
+  <p style="position:absolute;left:899px;top:252px;width:421px;margin:0;font:400 18px/28px RF,system-ui,sans-serif;color:#242b2d" data-ru="От структуры к экранам: как складывался блок программы и визуальный язык вокруг него.">From structure to screens: how the programme block took shape, and the visual language around it.</p>
 </section>
 
 <section class="spread" id="explore" aria-label="Wireframes and exploration" style="background:#0d1112">
@@ -371,7 +375,7 @@ html[lang=ru] #challenge .goal .gw{font-size:112px;line-height:128px}
 
 <!-- 03 · The interface in use — scenes A–F (30 Nov); each scene plays once in view, holds its final frame -->
 <section class="spread" id="interface" aria-label="The interface in use" style="background:#0d1112">
-  <iframe src="vc.html?v=11301310" title="The interface in use" scrolling="no" style="position:static;display:block;width:1400px;height:9051px;border:0"></iframe>
+  <iframe src="vc.html?v=12021400" title="The interface in use" scrolling="no" style="position:static;display:block;width:1400px;height:7752px;border:0"></iframe>
 </section>
 
 <!-- 03 · Design system — the live site's own CSS and component markup, with states (30 Nov) -->
