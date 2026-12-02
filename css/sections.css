@@ -959,6 +959,7 @@ body { overflow-x: clip; }
 .info-modal__head .t-label-sm { margin: 0 0 var(--space-2); color: var(--color-text-secondary); }
 .info-modal__body { padding: var(--space-8) var(--space-10); }
 .info-modal__body .cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+#memo-modal .info-modal__head { position: static; }
 .info-modal__actions { position: sticky; bottom: -48px; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4) var(--space-10) var(--space-6); background: var(--color-surface-page); border-top: 1px solid var(--color-border-default); }
 .memo { display: block; column-count: 2; column-gap: var(--space-10); }
 .memo__sec { break-inside: avoid; margin-bottom: var(--space-8); }
