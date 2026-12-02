@@ -5,7 +5,7 @@ html,body{background:var(--color-surface-page);scroll-behavior:auto}
 body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 .sheet{position:relative;padding:48px 80px 0}
 .run{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary)}
-.run i{font:italic 400 18px/16px var(--font-serif);letter-spacing:0;text-transform:none;margin-right:8px}
+
 .top{display:grid;grid-template-columns:818.67px 1fr 292px;margin-top:48px}
 .top h2{margin:0;font:400 96px/100px var(--font-serif);letter-spacing:-.02em}
 .top h2 em{display:block}
@@ -19,7 +19,7 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 .stage{position:relative;height:216px;margin-top:64px;overflow:hidden}
 .ln{position:absolute;left:0;top:0;display:flex;gap:.24em;white-space:nowrap;font:400 176px/208px var(--font-serif);letter-spacing:-.03em}
 .ln span{display:inline-block;transform:translateY(0);transition:transform .9s cubic-bezier(.7,0,.2,1)}
-.ln.b{font-style:italic}
+.ln.b{font-style:italic;color:var(--color-text-warm)}
 .ln.b span{transform:translateY(110%)}
 .stage.flip .ln.a span{transform:translateY(-110%)}
 .stage.flip .ln.b span{transform:translateY(0)}
@@ -188,7 +188,7 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
   <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path>
   <path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path>
   <path d="m6 6 12 12"></path></symbol></svg><div class="sheet">
-<div class="run"><span><i>03</i><span data-ru="Дизайн">Design</span></span><span data-ru="Дизайн-система">Design system</span></div>
+<div class="run"><span>03 / <span data-ru="Дизайн">Design</span></span><span data-ru="Дизайн-система">Design system</span></div>
 <div class="top"><h2 data-ru="Одна система, <em>две температуры.</em>">One system, <em>two temperatures.</em></h2>
 <p class="intro" data-ru="Всё ниже — код живого сайта: те же токены, классы шрифтов и компоненты, показанные с состояниями.">Everything below is the live site’s own code: the same tokens, type classes and components, shown with their states.</p></div>
 
@@ -199,20 +199,10 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 <div class="spec" id="spec">
 <div><p class="aa s">Аа</p><p class="fn">Old Standard TT</p><p class="fd" data-ru="Заголовки, крупные фразы, тихие акценты курсивом.">Headings, large phrases, quiet italic accents.</p>
 <p class="gl s">АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ<br>абвгдеёжзиклмнопрстуфхцчшщэюя 0123456789</p>
-<div class="rows">
-<div class="row"><span class="k" style="font:400 56px/56px var(--font-serif);letter-spacing:-.02em">Display</span><span class="v"><b>.t-display</b>132 / 132</span></div>
-<div class="row"><span class="k" style="font:400 40px/44px var(--font-serif)">Section</span><span class="v"><b>.t-section</b>72 / 72</span></div>
-<div class="row"><span class="k" style="font:italic 400 34px/39px var(--font-serif)">Lead</span><span class="v"><b>.t-lead</b>Italic 34 / 39</span></div>
-<div class="row"><span class="k" style="font:400 30px/38px var(--font-serif)">Question</span><span class="v"><b>.t-question</b>30 / 38</span></div>
-</div></div>
+</div>
 <div><p class="aa r">Аа</p><p class="fn">Roboto Flex</p><p class="fd" data-ru="Интерфейс: программа, цены, формы и подписи.">Interface: programme, prices, forms and labels.</p>
 <p class="gl">АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ<br>абвгдеёжзиклмнопрстуфхцчшщэюя 0123456789</p>
-<div class="rows">
-<div class="row"><span class="k" style="font:600 24px/31px var(--font-sans)">Heading 2</span><span class="v"><b>.t-h2</b>600, 24 / 31</span></div>
-<div class="row"><span class="k" style="font:400 20px/27px var(--font-sans)">Body large</span><span class="v"><b>.t-body-lg</b>400, 20 / 27</span></div>
-<div class="row"><span class="k" style="font:400 17px/26px var(--font-sans)">Body</span><span class="v"><b>.t-body</b>400, 17 / 26</span></div>
-<div class="row"><span class="k" style="font:600 14px/20px var(--font-sans);letter-spacing:.1em;text-transform:uppercase">Label</span><span class="v"><b>.t-label</b>600, 14, caps</span></div>
-</div></div></div></section>
+</div></div></section>
 
 <section id="colour"><div class="bhd"><p class="lb" data-ru="Цвет">Colour</p><p class="lb" data-ru="Токены сайта">Site tokens</p></div>
 <h3 class="h3" data-ru="Снаружи — холод. <em>Внутри — тепло.</em>">Cold outside. <em>Warm inside.</em></h3>

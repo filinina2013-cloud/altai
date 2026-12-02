@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALTAI — Edge states</title><style>@font-face{font-family:OS;src:url(a/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:OS;src:url(a/old-standard-tt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-latin-400-italic.woff2);unicode-range:U+0000-024F,U+2010-2027}@font-face{font-family:OS;font-style:italic;src:url(a/old-standard-tt-cyrillic-400-italic.woff2);unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF,U+20BD}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}@font-face{font-family:RF;src:url(a/roboto-flex-latin-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0000-024F,U+2010-2027,U+2190-21FF}@font-face{font-family:RF;src:url(a/roboto-flex-cyrillic-wght-normal.woff2);font-weight:100 1000;unicode-range:U+0400-04FF}
 html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden}
 #states{padding:160px 80px}
+.lb.run{display:flex;justify-content:space-between}
 .lb{margin:0;font:500 14px/16px RF,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5e6466}
 .g{display:grid;grid-template-columns:608px 608px;gap:24px;margin-top:48px}
 .c{margin:0;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 16px 48px rgba(13,17,18,.16),0 2px 8px rgba(13,17,18,.06);opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -11,7 +12,7 @@ html,body{margin:0;background:#f3f1ec}body{width:1400px;overflow:hidden}
 .c video{display:block;width:100%;aspect-ratio:2160/1500;background:#e6e3dc}
 @media (prefers-reduced-motion:reduce){.c{opacity:1;transform:none;transition:none}}
 </style></head><body>
-<section id="states"><p class="lb" data-ru="Пограничные состояния">Edge states</p>
+<section id="states"><p class="lb run"><span data-ru="03 / Дизайн">03 / Design</span><span data-ru="Пограничные состояния">Edge states</span></p>
 <div class="g" id="g">
 <figure class="c w"><figcaption data-ru="404 — Страница не найдена">404 — Page not found</figcaption><video src="a/st/404.mp4" poster="a/st/404.jpg" muted playsinline loop preload="auto" aria-label="404 page of the live site, animated"></video></figure>
 <figure class="c"><figcaption data-ru="500 — Ошибка сервера">500 — Server error</figcaption><video src="a/st/500.mp4" poster="a/st/500.jpg" muted playsinline loop preload="auto" aria-label="500 page of the live site, animated"></video></figure>
