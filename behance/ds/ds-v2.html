@@ -62,14 +62,21 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 /* ---- grid ---- */
 #grid{margin:200px -80px 0;padding:120px 80px 120px;background:var(--color-surface-night);color:var(--color-text-on-inverse)}
 #grid .lb{color:var(--color-text-on-inverse-subtle)}
-.gw{display:flex;justify-content:space-between;align-items:flex-end;margin-top:64px}
-.dev{position:relative;overflow:hidden;border-radius:4px}
-.dev img{display:block;width:100%;height:100%;object-fit:cover}
-.cols{position:absolute;inset:0}
-.cols i{position:absolute;top:0;bottom:0;background:var(--color-map-route);opacity:.22;transform:scaleY(0);transform-origin:50% 0;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.gw.show .cols i{transform:none}
-.gcap{margin-top:24px}
-.gcap b{display:block;font:500 20px/24px var(--font-sans);letter-spacing:0;text-transform:none;color:var(--color-text-on-inverse);margin-bottom:8px}
+.gw{position:relative;height:632px;margin-top:64px}
+.gw>*{position:absolute;margin:0}
+.dev{overflow:hidden;border-radius:2px}
+.dev img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.dev::after{content:"";position:absolute;inset:0;background:var(--color-surface-page);opacity:.32}
+.cols{position:absolute;inset:0;z-index:1}
+.cols i{position:absolute;top:0;bottom:0;width:1px;background:var(--color-map-route);opacity:.7}
+.rl{color:var(--color-text-on-inverse-subtle)}
+.rl.h{height:24px;border-left:1px solid currentColor;border-right:1px solid currentColor;display:flex;align-items:center;justify-content:center}
+.rl.h::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid currentColor}
+.rl.v{width:24px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;display:flex;align-items:center;justify-content:center}
+.rl.v::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid currentColor}
+.rl span{position:relative;background:var(--color-surface-night);padding:4px 12px;font:500 13px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-on-inverse);white-space:nowrap}
+.rl.v span{transform:rotate(-90deg);padding:4px 12px}
+#grid .gcap{color:var(--color-text-on-inverse);line-height:24px;white-space:nowrap}
 /* ---- kit ---- */
 #kit{margin-top:200px;padding-bottom:160px}
 .kg{display:grid;grid-template-columns:repeat(3,397.33px);column-gap:24px;row-gap:24px;margin-top:64px}
@@ -228,10 +235,14 @@ body{width:1400px;margin:0;overflow:hidden;color:var(--color-text-primary)}
 <section id="grid"><div class="bhd"><p class="lb" data-ru="Сетка">Grid</p><p class="lb" data-ru="Колонки сайта">Site columns</p></div>
 <h3 class="h3" data-ru="Двенадцать колонок, <em>потом четыре.</em>">Twelve columns, <em>then four.</em></h3>
 <div class="gw" id="gw">
-<div><div class="dev" style="width:880px;height:550px"><img src="../a/ds2/d-program.jpg" alt="Programme on the live site at 1440 px"><div class="cols" id="cd"></div></div>
-<p class="lb gcap"><b data-ru="Десктоп — 1440 px">Desktop — 1440 px</b><span data-ru="12 колонок · поля 64 · промежуток 24">12 columns · margins 64 · gutter 24</span></p></div>
-<div><div class="dev" style="width:254px;height:550px"><img src="../a/ds2/m-program.jpg" alt="Programme on the live site at 390 px"><div class="cols" id="cm"></div></div>
-<p class="lb gcap"><b data-ru="Телефон — 390 px">Mobile — 390 px</b><span data-ru="4 колонки · 20 · 16">4 columns · 20 · 16</span></p></div>
+<div class="rl h" style="left:48px;top:0;width:832px"><span>1440 px</span></div>
+<div class="rl v" style="left:0;top:48px;height:520px"><span>900 px</span></div>
+<div class="dev" style="left:48px;top:48px;width:832px;height:520px"><img src="../a/ds2/grid-d.jpg" alt="Team section of the live site at 1440 px"><div class="cols"><i style="left:37.0px"></i><i style="left:87.4px"></i><i style="left:101.3px"></i><i style="left:151.8px"></i><i style="left:165.6px"></i><i style="left:216.1px"></i><i style="left:230.0px"></i><i style="left:280.4px"></i><i style="left:294.3px"></i><i style="left:344.7px"></i><i style="left:358.6px"></i><i style="left:409.1px"></i><i style="left:422.9px"></i><i style="left:473.4px"></i><i style="left:487.3px"></i><i style="left:537.7px"></i><i style="left:551.6px"></i><i style="left:602.0px"></i><i style="left:615.9px"></i><i style="left:666.4px"></i><i style="left:680.2px"></i><i style="left:730.7px"></i><i style="left:744.6px"></i><i style="left:795.0px"></i></div></div>
+<p class="lb gcap" style="left:48px;top:600px" data-ru="Десктоп · 12 колонок · промежуток 24 px · поля 64 px">Desktop · 12 columns · 24 px gutter · 64 px margins</p>
+<div class="rl h" style="left:952px;top:0;width:240px"><span>390 px</span></div>
+<div class="rl v" style="left:1216px;top:48px;height:520px"><span>844 px</span></div>
+<div class="dev" style="left:952px;top:48px;width:240px;height:520px"><img src="../a/ds2/grid-m.jpg" alt="Route section of the live site at 390 px"><div class="cols"><i style="left:12.3px"></i><i style="left:58.8px"></i><i style="left:68.6px"></i><i style="left:115.1px"></i><i style="left:124.9px"></i><i style="left:171.4px"></i><i style="left:181.2px"></i><i style="left:227.7px"></i></div></div>
+<p class="lb gcap" style="left:952px;top:600px" data-ru="Телефон · 4 колонки<br>промежуток 16 px · поля 20 px">Mobile · 4 columns<br>16 px gutter · 20 px margins</p>
 </div></section>
 
 <section id="kit"><div class="bhd"><p class="lb" data-ru="Компоненты">Interface kit</p><p class="lb" data-ru="Состояния в цикле">States on a loop</p></div>
@@ -266,9 +277,6 @@ once(document.getElementById('spec'),()=>{const r=[...document.querySelectorAll(
 const pal=document.getElementById('pal');
 once(pal,()=>{pal.classList.add('show');setTimeout(()=>pal.classList.add('open'),FR||reduce?0:900)},.3);
 // grid
-const mk=(el,W,m,g,n,s)=>{const cw=(W-2*m-(n-1)*g)/n;for(let i=0;i<n;i++){const c=document.createElement('i');c.style.left=(m+i*(cw+g))*s+'px';c.style.width=cw*s+'px';c.style.transitionDelay=i*.06+'s';el.appendChild(c)}};
-mk(document.getElementById('cd'),1440,64,24,12,880/1440);mk(document.getElementById('cm'),390,20,16,4,254/390);
-once(document.getElementById('gw'),()=>document.getElementById('gw').classList.add('show'),.3);
 // kit
 const fmt=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0');
 const K={
