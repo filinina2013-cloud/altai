@@ -947,7 +947,7 @@
     clearTimeout(mnav._t);
     if (open) { mnav.classList.remove('is-closing'); mnav.hidden = false; }
     else if (reduce) { mnav.hidden = true; }
-    else { mnav.classList.add('is-closing'); mnav._t = setTimeout(() => { mnav.hidden = true; mnav.classList.remove('is-closing'); }, 260); }
+    else { mnav.classList.add('is-closing'); mnav._t = setTimeout(() => { mnav.hidden = true; mnav.classList.remove('is-closing'); }, 320); }
     burger.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('has-menu', open);
     if (lenis) open ? lenis.stop() : lenis.start();
