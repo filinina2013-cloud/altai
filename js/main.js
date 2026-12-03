@@ -943,8 +943,11 @@
   // Меню
   const mnav = $('#mnav'), burger = $('[data-menu-open]');
   function menu(open) {
-    if (open === !mnav.hidden) return;
-    mnav.hidden = !open;
+    if (open === !mnav.hidden && !mnav.classList.contains('is-closing')) return;
+    clearTimeout(mnav._t);
+    if (open) { mnav.classList.remove('is-closing'); mnav.hidden = false; }
+    else if (reduce) { mnav.hidden = true; }
+    else { mnav.classList.add('is-closing'); mnav._t = setTimeout(() => { mnav.hidden = true; mnav.classList.remove('is-closing'); }, 260); }
     burger.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('has-menu', open);
     if (lenis) open ? lenis.stop() : lenis.start();
