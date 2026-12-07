@@ -724,15 +724,30 @@
   document.addEventListener('click', e => { const s = e.target.closest('[data-select-place]'); if (s) selectPlace(+s.dataset.selectPlace); });
   // на планшете и телефоне метки карты — только картинка: убираем их из клавиатурного обхода
   const staticMap = window.matchMedia('(max-width: 1100px)');
-  // На планшете и телефоне нажатие на точку показывает подсказку с названием места:
-  // так видно, куда попал палец, даже если точки стоят близко друг к другу
-  const hideTips = () => $$('.map-point.is-tip', pts).forEach(b => b.classList.remove('is-tip'));
+  // На планшете и телефоне нажатие на точку показывает внизу карты плашку с названием места
+  // (плашка внутри карты и не обрезается); «Подробнее» ведёт к этому месту в списке под картой
+  const pick = document.createElement('div');
+  pick.className = 'route-map__pick map-glass'; pick.hidden = true; pick.setAttribute('aria-live', 'polite');
+  if (mapEl) mapEl.after(pick); // под картой: не перекрывает точки и не обрезается
+  const hidePick = () => { pick.hidden = true; mapEl && mapEl.classList.remove('has-pick'); $$('.map-point.is-picked', pts).forEach(b => b.classList.remove('is-picked')); };
+  function showPick(i) {
+    const p = D.PLACES[i];
+    pick.innerHTML = `<span class="marker">${p.id}</span><span class="route-map__pick-text">${D.LEGEND[i][0]}</span><button class="route-map__pick-more" type="button" data-pick-more="${i}">Подробнее</button>`;
+    pick.hidden = false; mapEl.classList.add('has-pick');
+    $$('.map-point', pts).forEach((b, k) => b.classList.toggle('is-picked', k === i));
+  }
   pts.addEventListener('click', e => {
     const b = e.target.closest('.map-point'); if (!b || !staticMap.matches) return;
-    const was = b.classList.contains('is-tip'); hideTips(); if (!was) b.classList.add('is-tip');
+    const i = +b.dataset.selectPlace;
+    if (b.classList.contains('is-picked')) hidePick(); else showPick(i);
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.map-point')) hideTips(); });
-  window.addEventListener('scroll', () => { if (staticMap.matches) { const r = pts.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) hideTips(); } }, { passive: true });
+  pick.addEventListener('click', e => {
+    const m = e.target.closest('[data-pick-more]'); if (!m) return;
+    const li = $$('.legend__item', legend)[+m.dataset.pickMore]; if (!li) return;
+    li.classList.add('is-flash'); setTimeout(() => li.classList.remove('is-flash'), 1600);
+    if (lenis) lenis.scrollTo(li, { offset: -Math.max(0, (innerHeight - li.offsetHeight) / 2), duration: 1 }); else li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.map-point, .route-map__pick')) hidePick(); });
   selectPlace(0, false);
   // прорисовка легенды и точек при скролле
   const routeEl = $('.stay__route');
