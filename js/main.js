@@ -463,12 +463,12 @@
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Свернуть' : 'Подробнее о стоимости');
+      btn.setAttribute('aria-label', open ? 'Свернуть' : 'Подробнее о стоимости');
       body.classList.toggle('is-open', open);
     });
     // блок «Что входит и не входит» по макету свёрнут на всех экранах
     if (btn.getAttribute('aria-expanded') === 'true') {
-      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Подробнее о стоимости'); body.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Подробнее о стоимости'); body.classList.remove('is-open');
     }
   });
 
@@ -486,7 +486,7 @@
       </div>
       <div class="day-card__photo ph">${img('day-' + d.n, d.alt)}${w}</div>
     </article>`;
-  }).join('') + `<article class="note-card"><p class="t-label-sm note-card__eyebrow">После поездки</p><h3 class="t-section italic note-card__title">Что увезёте с собой</h3><p class="t-body-lg">Если ходили на занятия — лист с записями: какая тема для вас сейчас важна, какой вариант решения вы выбрали, план на две недели и письмо себе, которое откроете через месяц. Если не ходили — просто отдых и впечатления, этого тоже достаточно.</p></article>`;
+  }).join('') + `<article class="note-card"><p class="t-label-sm note-card__eyebrow">После поездки</p><h3 class="t-section italic note-card__title">Что увезёте с собой</h3><p class="t-body-lg">Если ходили на занятия — лист с записями: какая тема для вас сейчас важна, какой вариант решения вы выбрали, план на две недели и письмо себе, которое откроете через месяц. Если не ходили — просто отдых и впечатления, этого тоже достаточно.</p></article>`;
 
   /* ---------- Модальные окна: общий механизм ---------- */
   let lastFocus = null;
@@ -554,11 +554,11 @@
     const prev = D.DAYS[n - 2], next = D.DAYS[n];
     const moments = d.moments.map((m, i) => `<div class="moment">
         <div class="moment__when"><span class="moment__part">${m.part}</span><span class="moment__time">${m.time}</span></div>
-        <div class="moment__story"><h4 class="moment__title">${m.title}${m.tip ? `<span class="tip tip--title"><button class="tip__btn" type="button" aria-label="Подробнее о занятии" aria-describedby="mtip-${n}-${i}" aria-expanded="false">${icon('info', 'icon--20')}</button><span class="tip__pop" role="tooltip" id="mtip-${n}-${i}">${m.tip}</span></span>` : ''}</h4>${m.level ? `<p class="level" aria-label="Сложность прогулки: ${m.level.word}, ${m.level.n} из 5"><span class="level__label">Сложность прогулки</span><span class="level__dots" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= m.level.n ? ' class="is-on"' : ''}></i>`).join('')}</span><b>${m.level.word}</b><span class="level__n" aria-hidden="true">${m.level.n} из 5</span></p>` : ''}<p class="t-body moment__text">${m.text}</p>
-          <div class="moment__meta">${m.tag ? `<span class="tag ${m.tag === 'Для всех' ? 'tag--required' : 'tag--optional'}">${m.tag}</span>` : ''}${m.dur ? `<span class="moment__dur">${icon('clock', 'icon--16')}${m.dur}</span>` : ''}<span class="moment__facts">${m.facts}</span></div>
+        <div class="moment__story"><h4 class="moment__title">${m.title}${m.tip ? `<span class="tip tip--title"><button class="tip__btn" type="button" aria-label="Подробнее о занятии" aria-describedby="mtip-${n}-${i}" aria-expanded="false">${icon('info', 'icon--20')}</button><span class="tip__pop" role="tooltip" id="mtip-${n}-${i}">${m.tip}</span></span>` : ''}</h4>${m.level ? `<p class="level" aria-label="Сложность прогулки: ${m.level.word}, ${m.level.n} из 5"><span class="level__label">Сложность прогулки</span><span class="level__dots" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= m.level.n ? ' class="is-on"' : ''}></i>`).join('')}</span><b>${m.level.word}</b><span class="level__n" aria-hidden="true">${m.level.n} из 5</span></p>` : ''}<p class="t-body moment__text">${m.text}</p>
+          <div class="moment__meta">${m.tag ? `<span class="tag ${m.tag === 'Для всех' ? 'tag--required' : 'tag--optional'}">${m.tag}</span>` : ''}${m.dur ? `<span class="moment__dur">${icon('clock', 'icon--16')}${m.dur}</span>` : ''}<span class="moment__facts">${m.facts}</span></div>
         </div></div>`).join('');
     const dishes = d.dishes.map(x => `<div class="dish"><div class="ph">${img('dish-' + x.img, x.name)}</div><div><p class="dish__name">${x.name}</p><p class="dish__desc">${x.desc}</p></div></div>`).join('');
-    const schedule = d.moments.map(m => `<li><span>${m.time}</span><span>${m.title}</span><span>${m.tag ? `<span class="tag ${m.tag === 'Для всех' ? 'tag--required' : 'tag--optional'}">${m.tag}</span>` : ''}</span></li>`).join('');
+    const schedule = d.moments.map(m => `<li><span>${m.time}</span><span>${m.title}</span><span>${m.tag ? `<span class="tag ${m.tag === 'Для всех' ? 'tag--required' : 'tag--optional'}">${m.tag}</span>` : ''}</span></li>`).join('');
     const w = d.walk ? `<div class="glass walk-load"><span class="t-caption">Нагрузка</span><span><span class="walk-load__type">${d.walk[0]}</span><span class="t-caption walk-load__details" style="display:block">${d.walk[1]}</span></span></div>` : '';
     dayPanel.innerHTML = `
       <div class="mosaic">
@@ -575,17 +575,17 @@
       <div class="day-story">
         <p class="day-story__lead">${d.lead}</p>
         <div class="moments">${moments}</div>
-        <div class="food"><h4 class="food__title">Что может быть на столе</h4><p class="t-caption food__note">${d.foodNote}</p><div class="dishes">${dishes}</div></div>
+        <div class="food"><h4 class="food__title">Что может быть на столе</h4><p class="t-caption food__note">${d.foodNote}</p><div class="dishes">${dishes}</div></div>
         <div class="disclosure">
           <button class="disclosure__head" type="button" aria-expanded="true" aria-controls="day-details">
-            <span>${icon('backpack', 'icon--20')}Расписание по часам, нагрузка и что взять</span>
+            <span>${icon('backpack', 'icon--20')}Расписание по часам, нагрузка и что взять</span>
             <span class="icon-btn disclosure__toggle">${icon('plus', 'icon--24 icon-plus')}${icon('minus', 'icon--24 icon-minus')}</span>
           </button>
           <div class="collapse is-open" id="day-details"><div><div class="disclosure__body">
             ${d.walk ? `<p class="t-body"><b>Нагрузка:</b> ${d.walk[0].toLowerCase()}, ${d.walk[1]}.</p>` : ''}
             <ul class="schedule">${schedule}</ul>
             ${d.bridge ? `<p class="bridge-note">${icon('triangle-alert', 'icon--16')}${D.BRIDGE_NOTE}</p>` : ''}
-            <div class="packing"><h4>${d.walk ? 'Что взять на прогулку' : 'Что взять в дорогу'}</h4><ul>${(d.walk ? D.PACKING : D.ROAD_PACKING).map(p => `<li>${icon('check', 'icon--16')}${p}</li>`).join('')}</ul><p class="t-caption" style="margin-top:8px;color:var(--color-text-tertiary)">${d.walk ? D.PACKING_NOTE : D.ROAD_PACKING_NOTE}</p></div>
+            <div class="packing"><h4>${d.walk ? 'Что взять на прогулку' : 'Что взять в дорогу'}</h4><ul>${(d.walk ? D.PACKING : D.ROAD_PACKING).map(p => `<li>${icon('check', 'icon--16')}${p}</li>`).join('')}</ul><p class="t-caption" style="margin-top:8px;color:var(--color-text-tertiary)">${d.walk ? D.PACKING_NOTE : D.ROAD_PACKING_NOTE}</p></div>
           </div></div></div>
         </div>
       </div>
@@ -839,8 +839,8 @@
   /* ---------- Форма заявки (в секции и в окне) ---------- */
   const tpl = $('#apply-form-tpl');
   const CONTACT = {
-    telegram: { label: 'Ник в Telegram*', ph: '@username', type: 'text', ac: 'off', err: 'Ник — от 5 символов: латиница, цифры и _ (например, @altai_trip). Или номер: +7 900 000-00-00', ok: v => /^@?[a-zA-Z0-9_]{5,32}$/.test(v) || /^\+?[\d\s()-]{10,18}$/.test(v) },
-    phone: { label: 'Номер телефона*', ph: '+7 900 000-00-00', type: 'tel', ac: 'tel', err: 'Проверьте номер: +7 900 000-00-00', ok: v => v.replace(/\D/g, '').length >= 11 },
+    telegram: { label: 'Ник в Telegram*', ph: '@username', type: 'text', ac: 'off', err: 'Ник — от 5 символов: латиница, цифры и _ (например, @altai_trip). Или номер: +7 900 000-00-00', ok: v => /^@?[a-zA-Z0-9_]{5,32}$/.test(v) || /^\+?[\d\s()-]{10,18}$/.test(v) },
+    phone: { label: 'Номер телефона*', ph: '+7 900 000-00-00', type: 'tel', ac: 'tel', err: 'Проверьте номер: +7 900 000-00-00', ok: v => v.replace(/\D/g, '').length >= 11 },
     email: { label: 'Email*', ph: 'name@example.ru', type: 'email', ac: 'email', err: 'Проверьте адрес почты, например name@example.ru', ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
   };
   $$('[data-form-slot]').forEach((slot, k) => {
@@ -860,22 +860,22 @@
     // Цена — за человека (одноместное дороже), итог = цена × число людей, с анимацией пересчёта.
     const BASE = 72000, SINGLE = 84000, MAX_GUESTS = 6;
     const PLACEMENT = {
-      1: [{ v: 'share', t: 'Подселение к участнику', d: 'Своя кровать в номере на двоих, соседа согласуем заранее', p: BASE },
-          { v: 'single', t: 'Отдельный номер', d: 'Весь номер только для вас', p: SINGLE }],
+      1: [{ v: 'share', t: 'Подселение к участнику', d: 'Своя кровать в номере на двоих, соседа согласуем заранее', p: BASE },
+          { v: 'single', t: 'Отдельный номер', d: 'Весь номер только для вас', p: SINGLE }],
       2: [{ v: 'double', t: 'Одна большая кровать', d: 'Номер «Катунь»', p: BASE },
-          { v: 'twin', t: 'Две отдельные кровати', d: 'Номер «Чемал» или «Ая»', p: BASE }],
-      3: [{ v: 'double-single', t: 'Большая кровать и одна отдельная', d: 'Номер «Кедр»', p: BASE },
+          { v: 'twin', t: 'Две отдельные кровати', d: 'Номер «Чемал» или «Ая»', p: BASE }],
+      3: [{ v: 'double-single', t: 'Большая кровать и одна отдельная', d: 'Номер «Кедр»', p: BASE },
           { v: 'triple', t: 'Три отдельные кровати', d: 'Номер «Тайга»', p: BASE }],
-      4: [{ v: 'family', t: 'Семейный номер на четверых', d: '«Белуха»: большая кровать и две отдельные', p: BASE },
-          { v: 'two-rooms', t: 'Два номера по двое', d: 'Кровати в каждом подберём вместе с вами', p: BASE }],
-      5: [{ v: 'pick', t: 'Подберите номера за нас', d: 'Предложим, как удобнее расселиться, когда свяжемся', p: BASE }],
-      6: [{ v: 'pick', t: 'Подберите номера за нас', d: 'Предложим, как удобнее расселиться, когда свяжемся', p: BASE }],
+      4: [{ v: 'family', t: 'Семейный номер на четверых', d: '«Белуха»: большая кровать и две отдельные', p: BASE },
+          { v: 'two-rooms', t: 'Два номера по двое', d: 'Кровати в каждом подберём вместе с вами', p: BASE }],
+      5: [{ v: 'pick', t: 'Подберите номера за нас', d: 'Предложим, как удобнее расселиться, когда свяжемся', p: BASE }],
+      6: [{ v: 'pick', t: 'Подберите номера за нас', d: 'Предложим, как удобнее расселиться, когда свяжемся', p: BASE }],
     };
-    const HINT = { 1: '', 2: 'Можно поменять при подтверждении брони.', 3: 'Можно поменять при подтверждении брони.', 4: 'Можно поменять при подтверждении брони.',
-      5: 'В заезде до 10 человек — вы займёте половину группы. Пожелания по номерам напишите в вопросе.',
-      6: 'Вас больше шести? Напишите в вопросе — обсудим отдельный заезд для вашей компании.' };
+    const HINT = { 1: '', 2: 'Можно поменять при подтверждении брони.', 3: 'Можно поменять при подтверждении брони.', 4: 'Можно поменять при подтверждении брони.',
+      5: 'В заезде до 10 человек — вы займёте половину группы. Пожелания по номерам напишите в вопросе.',
+      6: 'Вас больше шести? Напишите в вопросе — обсудим отдельный заезд для вашей компании.' };
     const peopleWord = n => n === 1 ? 'человек' : n < 5 ? 'человека' : 'человек';
-    const FOR = { 1: 'Итого за одного', 2: 'Итого за двоих', 3: 'Итого за троих', 4: 'Итого за четверых', 5: 'Итого за пятерых', 6: 'Итого за шестерых' };
+    const FOR = { 1: 'Итого за одного', 2: 'Итого за двоих', 3: 'Итого за троих', 4: 'Итого за четверых', 5: 'Итого за пятерых', 6: 'Итого за шестерых' };
     const priceEl = $('[data-form-price]', form);
     const priceBox = priceEl.closest('.form-price');
     const optsBox = $('[data-placement-options]', form);
@@ -904,7 +904,7 @@
     function updatePrice(animate = true) {
       const o = currentOption();
       $('[data-price-for]', form).textContent = FOR[guests];
-      $('[data-price-pp]', form).textContent = fmt(o.p) + ' ₽ за человека';
+      $('[data-price-pp]', form).textContent = fmt(o.p) + ' ₽ за человека';
       setPrice(o.p * guests, animate);
     }
     function renderPlacement(animate = true) {
@@ -971,8 +971,8 @@
       const subErr = $('[data-submit-error]', form);
       subErr.hidden = !bad.length;
       if (bad.length) {
-        const NAMES = { name: 'имя', contact: 'контакт для связи', consent: 'согласие на обработку данных' };
-        $('[data-submit-error-text]', form).textContent = 'Заявка не отправлена. Проверьте: ' + bad.map(k => NAMES[k]).join(', ') + '.';
+        const NAMES = { name: 'имя', contact: 'контакт для связи', consent: 'согласие на обработку данных' };
+        $('[data-submit-error-text]', form).textContent = 'Заявка не отправлена. Проверьте: ' + bad.map(k => NAMES[k]).join(', ') + '.';
         const field = $(`[data-field="${bad[0]}"]`, form), first = $('input', field);
         if (lenis && !form.closest('.modal')) lenis.scrollTo(field, { offset: -Math.round(innerHeight / 3), duration: 0.8 });
         else field.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -1034,7 +1034,7 @@
   function showCookieState() {
     const s = $('[data-cookie-state]'); if (!s) return;
     const v = store.get('altai_consent');
-    s.textContent = v === 'all' ? 'Сейчас: приняты все cookie.' : v === 'necessary' ? 'Сейчас: только обязательные cookie.' : 'Выбор ещё не сделан.';
+    s.textContent = v === 'all' ? 'Сейчас: приняты все cookie.' : v === 'necessary' ? 'Сейчас: только обязательные cookie.' : 'Выбор ещё не сделан.';
   }
   const heroContent = $('.hero__content');
   function liftHero() {
