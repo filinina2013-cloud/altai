@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/fonts.css?v=20261123-7">
 <link rel="stylesheet" href="css/tokens.css?v=20261123-7">
 <link rel="stylesheet" href="css/base.css?v=20261123-7">
-<link rel="stylesheet" href="css/sections.css?v=20261207-2">
+<link rel="stylesheet" href="css/sections.css?v=20261207-4">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" />
@@ -640,11 +640,15 @@
         <span class="after-apply__label"><svg class="icon icon--20" aria-hidden="true"><use href="#i-info"/></svg>Что будет после заявки</span>
         <span class="after-apply__toggle"><svg class="icon icon--20" aria-hidden="true"><use href="#i-plus"/></svg></span>
       </button>
-      <ol class="next-steps after-apply__body" id="after-apply-body" hidden>
-        <li><span class="next-steps__n">1</span><span><b>Координатор свяжется в течение рабочего дня</b> — ответит на вопросы.</span></li>
-        <li><span class="next-steps__n">2</span><span><b>Пришлём договор и ссылку на предоплату 30%</b>.</span></li>
-        <li><span class="next-steps__n">3</span><span><b>Место держим за вами 3 дня</b> — пока ничего не оплачено.</span></li>
-      </ol>
+      <div class="after-apply__body" id="after-apply-body" hidden>
+        <ol class="after-steps">
+          <li><span class="after-steps__n">01</span>Координатор ответит в&nbsp;течение дня</li>
+          <li><span class="after-steps__n">02</span>Пришлём договор и&nbsp;памятку участника</li>
+          <li><span class="after-steps__n">03</span>Место закрепим после предоплаты 30%</li>
+          <li><span class="after-steps__n">04</span>Остаток&nbsp;— за&nbsp;14 дней до&nbsp;заезда</li>
+        </ol>
+        <p class="after-steps__note">Заявка ни к&nbsp;чему не&nbsp;обязывает: договор-оферту пришлём для ознакомления, договор заключается только с&nbsp;внесением предоплаты.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -918,6 +922,6 @@
 </template>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/data.js?v=20261123-7"></script>
-<script src="js/main.js?v=20261207-2"></script>
+<script src="js/main.js?v=20261207-4"></script>
 </body>
 </html>

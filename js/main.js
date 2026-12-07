@@ -271,6 +271,21 @@
     setup();
   })();
 
+  /* ---------- Памятка: «Что взять» — отметки нажатием (сохраняются в этом браузере) ---------- */
+  (function memoChecks() {
+    const items = $$('.memo__list--check > li'); if (!items.length) return;
+    const KEY = 'altai-memo-packed';
+    let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    items.forEach((li, i) => {
+      li.setAttribute('role', 'checkbox'); li.tabIndex = 0;
+      const set = on => { li.classList.toggle('is-checked', on); li.setAttribute('aria-checked', String(on)); };
+      set(saved.includes(i));
+      const toggle = () => { set(!li.classList.contains('is-checked')); try { localStorage.setItem(KEY, JSON.stringify(items.map((x, k) => x.classList.contains('is-checked') ? k : -1).filter(k => k >= 0))); } catch (e) {} };
+      li.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+      li.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    });
+  })();
+
   /* ---------- Памятка: стрелка «наверх» справа, когда пролистали вниз ---------- */
   (function memoTop() {
     const modal = document.getElementById('memo-modal'); if (!modal) return;
@@ -1166,6 +1181,7 @@
   $$('[data-after-apply]').forEach(b => b.addEventListener('click', () => {
     const o = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', String(o)); b.closest('.after-apply').classList.toggle('is-open', o);
+    const u = $('.after-apply__toggle use', b); if (u) u.setAttribute('href', o ? '#i-minus' : '#i-plus');
     document.getElementById(b.getAttribute('aria-controls')).hidden = !o;
   }));
 

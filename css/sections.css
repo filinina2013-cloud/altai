@@ -859,7 +859,7 @@ body { overflow-x: clip; }
   .after-apply__label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 18px; line-height: 1.45; }
   .after-apply__toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border-strong); }
   .after-apply__toggle .icon { transition: transform var(--dur) var(--ease); }
-  .after-apply.is-open .after-apply__toggle .icon { transform: rotate(45deg); }
+  .after-apply.is-open .after-apply__toggle .icon { transform: none; }
   .after-apply__body { padding: 4px 0 20px; border: 0; font-size: 15px; }
   .after-apply__body[hidden] { display: none; }
   .faq__items:not(.is-all) .faq-item:nth-child(n+8) { display: none; }
@@ -998,10 +998,13 @@ body { overflow-x: clip; }
 .memo__list > li::before { content: ""; position: absolute; left: 0; top: 11.5px; width: 8px; height: 2px; background: var(--color-border-strong); }
 .info-modal[data-theme="dark"] .memo__list > li::before { background: var(--color-theme-border); }
 .memo__list--check > li { padding-left: var(--space-6); }
-.memo__list--check > li::before { top: 4px; bottom: auto; width: 16px; height: 16px; background: var(--color-text-tertiary);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 16px no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 16px no-repeat; }
-.info-modal[data-theme="dark"] .memo__list--check > li::before { background: var(--color-theme-text-muted); }
+.memo__list--check > li { padding-left: 30px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* «Что взять»: пустые квадраты-чекбоксы — на экране отмечаются нажатием, в распечатке и PDF остаются пустыми, чтобы ставить галочку ручкой */
+.memo__list--check > li::before { top: 3px; bottom: auto; width: 18px; height: 18px; box-sizing: border-box; background: transparent; border: 1.5px solid var(--color-border-field); border-radius: 2px; }
+.memo__list--check > li.is-checked::before { background: var(--color-action-primary-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 13px no-repeat; border-color: var(--color-action-primary-bg); }
+.memo__list--check > li.is-checked { color: var(--color-text-tertiary); }
+.info-modal[data-theme="dark"] .memo__list--check > li::before { background-color: transparent; border-color: var(--color-theme-border); }
+@media print { .memo__list--check > li::before { background: none !important; border: 1.5px solid #242b2d !important; } .memo__list--check > li { color: #242b2d !important; } }
 @media (max-width: 1100px) {
   .modal .info-modal { width: 100%; }
   .info-modal__head { top: 0; padding: 24px 20px 16px; }
@@ -1563,3 +1566,21 @@ a[href^="tel:"], .nowrap { white-space: nowrap; }
   .fact--price .price-main > .t-body { order: 2; flex-basis: 100%; }
   .fact--price .price-tip__pop { left: auto; right: 0; top: 100%; width: min(300px, calc(100vw - 40px)); }
 }
+
+/* Телефон: кружки в списке мест — 32 px, текущее место крупнее, как в макете; карточки дней — отступ 20 */
+@media (max-width: 760px) {
+  .legend .marker { width: 32px; height: 32px; font-size: 14px; border-width: 3px; }
+  .legend__item.is-current .marker { width: 40px; height: 40px; border-width: 6px; margin-left: -4px; }
+  .day-card__content { padding: 20px; }
+}
+
+/* Памятка: «Скачать PDF» и «Закрыть» растягиваются на ширину панели поровну */
+#memo-modal .info-modal__actions { flex-wrap: nowrap; }
+#memo-modal .info-modal__actions > .btn { flex: 1 1 0; min-width: 0; justify-content: center; }
+
+/* «Что будет после заявки» — как компонент After submit steps */
+.after-apply__body { padding: 4px 0 16px; }
+.after-steps { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; color: var(--color-text-primary); }
+.after-steps li { display: flex; gap: 12px; align-items: baseline; }
+.after-steps__n { flex: none; width: 22px; font-size: 14px; font-weight: 600; color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+.after-steps__note { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--color-text-tertiary); }
