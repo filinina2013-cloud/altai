@@ -48,7 +48,8 @@
 /* ===== Фильм: один и тот же видеоблок едет из коллажа на весь экран и дальше в «О нас» ===== */
 .film { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-xs); background: var(--color-surface-night); contain: layout paint; }
 .film.is-flying { position: fixed; inset: auto; z-index: 5; will-change: left, top, width, height; }
-.film > img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media picture, .film > picture { display: contents; }
+.film > img, .film > picture > img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film__shade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%); opacity: 0; pointer-events: none; }
 .film__caption { position: absolute; left: 50%; bottom: 9vh; width: max-content; max-width: calc(100vw - 2 * var(--layout-margin)); margin: 0; font-family: var(--font-serif); font-size: clamp(2rem, 4.2vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; text-align: center; color: var(--color-text-on-media); opacity: 0; transform: translate(-50%, 30px); text-wrap: balance; pointer-events: none; }
 .film__pause { position: absolute; right: 16px; bottom: 16px; z-index: 1; }
@@ -1435,4 +1436,112 @@ a[href^="tel:"], .nowrap { white-space: nowrap; }
   body.is-printing-memo #memo-modal .info-modal__head { position: static !important; background: #fff !important; }
   body.is-printing-memo #memo-modal * { color: #242b2d !important; background: transparent !important; }
   body.is-printing-memo #memo-modal .memo__sec { break-inside: avoid; }
+}
+
+/* =====================================================================
+   Правки по мобильному макету «ALTAI — UI Mobile 390 · v3» (07.12.2026)
+   ===================================================================== */
+.apply-form__note--short { display: none; }
+.to-top { position: fixed; z-index: 3; right: 20px; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--color-border-field); border-radius: 50%; background: var(--color-surface-raised); color: var(--color-text-primary); box-shadow: 0 8px 24px rgba(13, 17, 18, 0.16); cursor: pointer; animation: to-top-in 250ms var(--ease); }
+.to-top[hidden] { display: none; }
+.to-top:focus-visible { outline: var(--border-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+@keyframes to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (min-width: 1101px) { .to-top { right: max(24px, calc(50% - 420px - 72px)); bottom: 120px; } }
+@media (prefers-reduced-motion: reduce) { .to-top { animation: none; } }
+
+/* Планшет и телефон: подсказка у цены — как на ПК, открывается нажатием на «i» */
+@media (max-width: 1100px) {
+  .fact--price .price-tip.pc-only { position: relative; display: inline-flex; align-self: flex-start; margin-left: -4px; }
+  .price-tip__btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -12px -10px; padding: 0; border: 0; background: none; color: var(--color-text-tertiary); }
+  .price-tip__pop { position: absolute; z-index: 5; right: -12px; top: 100%; width: min(300px, calc(100vw - 40px)); margin-top: 8px; padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2);
+    background: var(--color-surface-raised); border: 1px solid var(--color-border-default); box-shadow: 0 12px 32px rgba(13, 17, 18, 0.14);
+    font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s linear 200ms; }
+  .price-tip.is-open .price-tip__pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+
+/* Проживание: «Что есть на базе» и «Как устроены дни» — две отдельные карточки с подписью-ярлыком */
+@media (max-width: 1100px) {
+  .accommodation > .rooms + .base-group { margin-top: 0; }
+  .accommodation > .base-group + .base-group { margin-top: 12px; }
+  .base-group { gap: 4px; padding: 20px 16px 4px; background: var(--color-surface-raised); border: 1px solid var(--color-border-default); }
+  .base-group__title.t-section-sm { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); }
+  .base-group__title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-map-marker); }
+  .base-group .info-col:first-child { border-top: 0; }
+  .base-group .info-col:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 760px) {
+  /* 02 · Второй экран: без подписи «Снег снаружи…», лёгкая анимация по прокрутке */
+  .reel.is-static .reel__caption { display: none; }
+  .reel.is-phone-motion .reel__slot { transform-origin: 50% 35%; will-change: transform; }
+  .reel.is-phone-motion .film video, .reel.is-phone-motion .film > picture > img { transform: scale(var(--zoom, 1)); transform-origin: 50% 50%; }
+  .reel.is-phone-motion .reel__strip figure { overflow: hidden; opacity: 0; transform: translateY(28px); transition: opacity 700ms var(--ease), transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .reel.is-phone-motion .reel__strip figure.is-in { opacity: 1; transform: none; }
+  .reel.is-phone-motion .reel__strip img { will-change: transform; }
+
+  /* 04 · Команда: в макете нет «Вопрос до заявки?» и кнопки Telegram */
+  .team__cta { display: none !important; }
+
+  /* 05 · О путешествии: без ссылки «Программа по дням» */
+  .cta-group__links a[href="#program"] { display: none; }
+
+  /* 06 · Программа: карточки 326 px, фото 220 px прижато к верху у всех дней */
+  .day-card { width: 326px; justify-content: flex-start; }
+  .day-card__photo { height: 220px; }
+  .program__note .note-card { align-items: flex-start; text-align: left; gap: 8px; }
+  .program__note .note-card > * { margin-inline: 0; text-align: left; }
+  .program__note .note-card__title { margin-top: 0; }
+
+  /* 07 · Карта: точки 32 px, нажатие показывает название места */
+  .map-point { pointer-events: auto; transform: translate(-16px, -16px) !important; }
+  .map-point .marker { width: 32px; height: 32px; font-size: 14px; border-width: 3px; }
+  .map-point[aria-pressed="true"] .marker { width: 36px; height: 36px; border-width: 3px; margin: -2px; box-shadow: none; }
+  .map-point__hit { inset: -8px; }
+  .map-point.is-tip { z-index: 6; }
+  .map-point.is-tip .marker { box-shadow: 0 0 0 6px rgba(192, 140, 105, 0.3); }
+  .map-point.is-tip .map-point__label { display: block; position: absolute; left: 16px; bottom: calc(100% + 10px); transform: translateX(-50%); width: max-content; max-width: 200px; padding: 6px 10px; text-align: center;
+    background: var(--color-surface-raised); border: 1px solid var(--color-border-default); box-shadow: 0 8px 20px rgba(13, 17, 18, 0.14); animation: to-top-in 200ms var(--ease); }
+  .map-point.is-tip .map-point__label b { font-size: 13px; line-height: 1.35; }
+  .map-point.is-tip .map-point__label span { display: none; }
+
+  /* 09 · Форма заявки — по макету: поля через 16, способ связи и ник через 8, карточки размещения 16 / 12 */
+  .booking .booking__form { margin-top: 16px; }
+  .apply-form { gap: 24px; }
+  .apply-form > .field + .field { margin-top: -8px; }
+  .apply-form > .field[data-field="contact"] { margin-top: -16px; }
+  .apply-form > .field[data-field="consent"] { margin-top: 0; }
+  .apply-form > .field[data-field="placement"] { min-height: 0; }
+  .apply-form .field { gap: 8px; }
+  .field__hint:empty { display: none; }
+  .stepper { align-self: flex-start; width: 216px; }
+  .stepper__value { flex: 1; min-width: 0; }
+  .radio-card--rich { min-height: 72px; padding: 16px; gap: 12px; }
+  .radio-card--rich .radio-card__text { gap: 4px; }
+  .radio-card--rich .radio-card__title { font-size: 17px; line-height: 1.5; }
+  .radio-card--rich .radio-card__desc { font-size: 14px; line-height: 1.5; }
+  .checkbox-row { min-height: 44px; align-items: center; gap: 12px; font-size: 14px; line-height: 1.5; }
+  .apply-form__submit { gap: 12px; }
+  .form-price { padding: 16px 0; border-top: 1px solid var(--color-border-default); }
+  .form-price__value { font-size: 34px; line-height: 1.1; }
+  .apply-form__note--full { display: none; }
+  .apply-form__note--short { display: block; color: var(--color-text-secondary); }
+
+  /* 10 · Подвал — по макету: колонки через 48, ссылки 17/1.5 через 12, нижняя строка через 12 */
+  .footer { padding: 48px 0 41vw; }
+  .footer__content { gap: 48px; }
+  .footer__columns { grid-template-columns: 1fr 1fr; gap: 48px 16px; }
+  .footer__col { font-size: 17px; line-height: 1.5; gap: 12px; }
+  .footer__col a, .footer__col p { padding: 0; min-height: 0; align-items: flex-start; }
+  .footer__label { margin-bottom: 18px; }
+  .footer__icon { height: 28px; }
+  .footer__col:nth-child(3) a, .footer__col:nth-child(3) p:not(.footer__label) { min-height: 28px; align-items: center; }
+  .footer__bottom { gap: 12px; padding-top: 24px; }
+  .footer__docs { gap: 0 16px; }
+  .footer__docs a { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__credit { color: var(--color-text-on-media-muted); }
+  .footer__credit a { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__org, .footer__media { color: var(--color-text-on-media); }
+  .footer__bottom + .footer__media { margin-top: -36px; }
+  .footer__org + .footer__media { margin-top: -36px; }
+  .footer__media a { color: var(--color-text-on-media-muted); }
 }

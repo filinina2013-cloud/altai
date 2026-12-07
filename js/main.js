@@ -19,7 +19,9 @@
   const SCRUB = lenis ? 0.3 : 0.12, SCRUB_FOOT = lenis ? 0.32 : 0.14;
   const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const img = (src, alt = '', extra = '') => `<img src="assets/img/${src}.jpg" alt="${esc(alt)}" loading="lazy" ${extra} onerror="__imgFail(this)">`;
+  // фото базы на телефоне — облегчённые копии из assets/img/m (900 px по короткой стороне)
+  const LIGHT = /^(rooms|banya|restaurant)-/;
+  const img = (src, alt = '', extra = '') => `<img src="assets/img/${src}.jpg"${LIGHT.test(src) ? ` srcset="assets/img/m/${src}.jpg 1200w, assets/img/${src}.jpg 1920w" sizes="(max-width: 760px) 300px, 50vw"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async" ${extra} onerror="__imgFail(this)">`;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* без хранилища */ } },
@@ -117,12 +119,24 @@
     if (!v || !v.isConnected) return;
     if (!userPaused && inView.get(v)) v.play().catch(() => {}); else v.pause();
   }
+  // Телефон: лёгкие вертикальные версии (hero-m — 480×854, film-m — короткий фрагмент 4:5).
+  // Источник выбираем сами, а не через <source media>: не все мобильные браузеры его учитывают.
+  const phoneVideo = window.matchMedia('(max-width: 760px)').matches;
+  const pickSrc = (v, phone) => {
+    if (!v) return;
+    const src = phone ? v.dataset.srcPhone : (touch.matches ? v.dataset.srcTouch : v.dataset.srcPc);
+    if (phone && v.dataset.posterPhone) v.poster = v.dataset.posterPhone;
+    $$('source', v).forEach(s => s.remove());
+    v.src = src;
+  };
+  pickSrc(heroVideo, phoneVideo); pickSrc(reelVideo, phoneVideo);
+  if (reelVideo && phoneVideo) reelVideo.dataset.started = '1'; // фрагмент для телефона уже начинается с нужного кадра
   [heroVideo, reelVideo].forEach(v => {
     if (!v) return;
     if (reduce) v.removeAttribute('autoplay');
     const onReady = () => {
       const poster = v.previousElementSibling;
-      if (poster && poster.tagName === 'IMG') poster.style.display = 'none';
+      if (poster && (poster.tagName === 'IMG' || poster.tagName === 'PICTURE')) poster.style.display = 'none';
       toggles.filter(t => t.closest('.hero, [data-film]') === v.closest('.hero, [data-film]')).forEach(t => { t.hidden = false; });
       updateVideo(v);
     };
@@ -133,15 +147,19 @@
     const retry = () => { if (retries++ < 3) setTimeout(() => { v.load(); }, 1200 * retries); };
     v.addEventListener('error', retry);
     $$('source', v).forEach(s => s.addEventListener('error', retry));
-    v.addEventListener('stalled', () => { if (v.readyState < 2 && inView.get(v)) retry(); });
     if (v === reelVideo) v.addEventListener('loadedmetadata', () => { if (!v.dataset.started) { v.dataset.started = '1'; v.currentTime = REEL_START; } });
+    // начинаем загрузку заранее (за полтора экрана), а играем только в кадре
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && v.readyState === 0) { v.preload = 'auto'; v.load(); } }, { rootMargin: '150% 0px' })
+      .observe(v === reelVideo ? v.closest('[data-film]') : v);
     new IntersectionObserver(([e]) => {
       inView.set(v, e.isIntersecting);
-      if (e.isIntersecting && v.readyState === 0) { v.preload = 'auto'; v.load(); }
       updateVideo(v);
     }, { rootMargin: '100px' }).observe(v === reelVideo ? v.closest('[data-film]') : v);
   });
   if (heroVideo) { inView.set(heroVideo, true); updateVideo(heroVideo); }
+  // Режим энергосбережения на iPhone запрещает автозапуск: запускаем видео с первым касанием
+  const kick = () => { [heroVideo, reelVideo].forEach(v => { if (v && v.paused) updateVideo(v); }); };
+  ['touchstart', 'scroll'].forEach(ev => window.addEventListener(ev, kick, { passive: true, once: true }));
   toggles.forEach(btn => btn.addEventListener('click', () => {
     userPaused = !userPaused; syncButtons(); updateVideo(heroVideo); updateVideo(reelVideo);
   }));
@@ -253,6 +271,61 @@
     setup();
   })();
 
+  /* ---------- Памятка: стрелка «наверх» справа, когда пролистали вниз ---------- */
+  (function memoTop() {
+    const modal = document.getElementById('memo-modal'); if (!modal) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'to-top'; btn.setAttribute('aria-label', 'Наверх памятки'); btn.hidden = true;
+    btn.innerHTML = icon('arrow-up', 'icon--20');
+    modal.appendChild(btn);
+    const sync = () => { const show = modal.scrollTop > 480; if (show !== !btn.hidden) btn.hidden = !show; };
+    modal.addEventListener('scroll', sync, { passive: true });
+    btn.addEventListener('click', () => { modal.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); const t = $('#memo', modal); if (t) t.focus({ preventScroll: true }); });
+    new MutationObserver(() => { if (modal.hidden) btn.hidden = true; }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+  })();
+
+  /* ---------- Второй экран на телефоне: лёгкая версия сцены с ПК ----------
+     Плитка с фильмом «приземляется»: растёт от 86% до полного размера, а кадр внутри
+     отъезжает от 112% к 100%. Фото ниже проявляются по очереди и чуть смещаются (параллакс). */
+  (function reelPhone() {
+    if (!reelEl || reduce) return;
+    const slot = $('[data-slot]', reelEl);
+    const tiles = $$('.reel__strip figure', reelEl);
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    let raf = 0, on = false;
+    function render() {
+      raf = 0;
+      if (!on) return;
+      const vh = window.innerHeight;
+      const r = slot.getBoundingClientRect();
+      const t = easeOut(clamp((vh - r.top) / (vh * 0.75)));       // 0 — верх плитки у нижнего края экрана, 1 — на четверти экрана
+      slot.style.transform = `scale(${(0.86 + 0.14 * t).toFixed(4)})`;
+      const film = $('[data-film]', slot);
+      if (film) film.style.setProperty('--zoom', (1.12 - 0.12 * t).toFixed(4));
+      tiles.forEach(f => {
+        if (f.offsetParent === null) return;
+        const b = f.getBoundingClientRect();
+        const k = clamp((b.top + b.height / 2) / vh, -0.2, 1.2) - 0.5; // −0.5…0.5 от центра экрана
+        const im = f.querySelector('img'); if (im) im.style.transform = `translate3d(0, ${(k * -24).toFixed(1)}px, 0) scale(1.08)`;
+      });
+    }
+    const onScroll = () => { if (on && !raf) raf = requestAnimationFrame(render); };
+    function setup() {
+      on = mobile.matches;
+      reelEl.classList.toggle('is-phone-motion', on);
+      if (!on) { slot.style.transform = ''; tiles.forEach(f => { const im = f.querySelector('img'); if (im) im.style.transform = ''; }); return; }
+      render();
+    }
+    // фото проявляются, когда доезжают до экрана
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    tiles.forEach((f, i) => { f.style.transitionDelay = (i % 2) * 90 + 'ms'; io.observe(f); });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    mobile.addEventListener('change', setup);
+    setup();
+  })();
+
   /* ---------- Появление при скролле ---------- */
   if (!reduce) {
     const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
@@ -348,7 +421,14 @@
     tip.addEventListener('keydown', e => { if (e.key === 'Escape') tip.classList.add('is-closed'); });
     tip.addEventListener('mouseleave', reset);
     tip.addEventListener('focusout', e => { if (!tip.contains(e.relatedTarget)) reset(); });
+    // планшет и телефон: подсказка открывается и закрывается нажатием на «i»
+    $('.price-tip__btn', tip).addEventListener('click', () => {
+      if (!touch.matches) return;
+      const o = !tip.classList.contains('is-open'); tip.classList.toggle('is-open', o);
+      $('.price-tip__btn', tip).setAttribute('aria-expanded', String(o));
+    });
   });
+  document.addEventListener('click', e => { $$('.price-tip.is-open').forEach(t => { if (!t.contains(e.target)) { t.classList.remove('is-open'); $('.price-tip__btn', t).setAttribute('aria-expanded', 'false'); } }); });
 
   /* ---------- Снаружи / Внутри ---------- */
   $$('[data-photo-toggle]').forEach(box => {
@@ -644,8 +724,15 @@
   document.addEventListener('click', e => { const s = e.target.closest('[data-select-place]'); if (s) selectPlace(+s.dataset.selectPlace); });
   // на планшете и телефоне метки карты — только картинка: убираем их из клавиатурного обхода
   const staticMap = window.matchMedia('(max-width: 1100px)');
-  const syncPoints = () => $$('.map-point', pts).forEach(b => { if (staticMap.matches) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } else { b.removeAttribute('tabindex'); b.removeAttribute('aria-hidden'); } });
-  syncPoints(); (staticMap.addEventListener ? staticMap.addEventListener('change', syncPoints) : staticMap.addListener(syncPoints));
+  // На планшете и телефоне нажатие на точку показывает подсказку с названием места:
+  // так видно, куда попал палец, даже если точки стоят близко друг к другу
+  const hideTips = () => $$('.map-point.is-tip', pts).forEach(b => b.classList.remove('is-tip'));
+  pts.addEventListener('click', e => {
+    const b = e.target.closest('.map-point'); if (!b || !staticMap.matches) return;
+    const was = b.classList.contains('is-tip'); hideTips(); if (!was) b.classList.add('is-tip');
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.map-point')) hideTips(); });
+  window.addEventListener('scroll', () => { if (staticMap.matches) { const r = pts.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) hideTips(); } }, { passive: true });
   selectPlace(0, false);
   // прорисовка легенды и точек при скролле
   const routeEl = $('.stay__route');
@@ -664,11 +751,15 @@
   /* ---------- Галерея проживания ---------- */
   const gal = $('[data-gallery]');
   const slides = $('[data-gallery-slides]', gal);
-  let tab = 'rooms', idx = 0;
+  let tab = 'rooms', idx = 0, galNear = false;
+  new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; galNear = true; $$('img', slides).forEach(im => { im.loading = 'eager'; }); io.disconnect(); }, { rootMargin: '200% 0px' }).observe(gal);
   function drawGallery() {
     const g = D.GALLERY[tab];
     const cap = k => (g.captions && g.captions[k]) || g.caption;
     slides.innerHTML = Array.from({ length: g.count }, (_, k) => `<figure class="ph gallery__slide${k === idx ? ' is-active' : ''}">${img(tab + '-' + (k + 1), (g.captions && g.captions[k]) ? cap(k) : g.alt + ', фото ' + (k + 1))}</figure>`).join('');
+    // первые два фото грузим сразу, остальные — заранее, как только галерея рядом с экраном
+    $$('img', slides).forEach((im, k) => { if (k < 2) im.loading = 'eager'; });
+    if (galNear) $$('img', slides).forEach(im => { im.loading = 'eager'; });
     
     update();
   }
@@ -718,7 +809,7 @@
   /* ---------- Форма заявки (в секции и в окне) ---------- */
   const tpl = $('#apply-form-tpl');
   const CONTACT = {
-    telegram: { label: 'Ник в Telegram или номер*', ph: '@username', type: 'text', ac: 'off', err: 'Ник — от 5 символов: латиница, цифры и _ (например, @altai_trip). Или номер: +7 900 000-00-00', ok: v => /^@?[a-zA-Z0-9_]{5,32}$/.test(v) || /^\+?[\d\s()-]{10,18}$/.test(v) },
+    telegram: { label: 'Ник в Telegram*', ph: '@username', type: 'text', ac: 'off', err: 'Ник — от 5 символов: латиница, цифры и _ (например, @altai_trip). Или номер: +7 900 000-00-00', ok: v => /^@?[a-zA-Z0-9_]{5,32}$/.test(v) || /^\+?[\d\s()-]{10,18}$/.test(v) },
     phone: { label: 'Номер телефона*', ph: '+7 900 000-00-00', type: 'tel', ac: 'tel', err: 'Проверьте номер: +7 900 000-00-00', ok: v => v.replace(/\D/g, '').length >= 11 },
     email: { label: 'Email*', ph: 'name@example.ru', type: 'email', ac: 'email', err: 'Проверьте адрес почты, например name@example.ru', ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
   };
@@ -806,6 +897,7 @@
     const placementField = $('[data-field="placement"]', form);
     function lockPlacementHeight() {
       if (!placementField.offsetWidth) return; // форма скрыта (окно закрыто) — измерим при открытии
+      if (mobile.matches) { placementField.style.minHeight = ''; return; } // на телефоне — по макету, без запаса под другие варианты
       const keep = guests, keepV = form.elements.placement && form.elements.placement.value;
       placementField.style.minHeight = '';
       let max = 0;

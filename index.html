@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/fonts.css?v=20261123-7">
 <link rel="stylesheet" href="css/tokens.css?v=20261123-7">
 <link rel="stylesheet" href="css/base.css?v=20261123-7">
-<link rel="stylesheet" href="css/sections.css?v=20261123-7">
+<link rel="stylesheet" href="css/sections.css?v=20261207-1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" />
@@ -32,7 +32,7 @@
   <line x1="12" x2="12" y1="8" y2="12" />
   <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M12 6v6l4 2" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
@@ -142,8 +142,9 @@
 <!-- 01 Hero -->
 <section class="hero on-media" id="top" aria-label="Холод снаружи. Тепло внутри">
   <div class="hero__media">
-    <img class="hero__poster" src="assets/img/hero.jpg" alt="" data-optional>
-    <video class="hero__video" muted loop playsinline autoplay preload="auto" poster="assets/img/hero.jpg" data-hero-video>
+    <picture><source media="(max-width: 760px)" srcset="assets/img/hero-m.jpg"><img class="hero__poster" src="assets/img/hero.jpg" alt="" data-optional fetchpriority="high"></picture>
+    <video class="hero__video" muted loop playsinline autoplay preload="auto" poster="assets/img/hero.jpg" data-hero-video
+      data-src-pc="assets/video/hero.mp4" data-src-touch="assets/video/hero-720.mp4" data-src-phone="assets/video/hero-m.mp4" data-poster-phone="assets/img/hero-m.jpg">
       <source src="assets/video/hero-720.mp4" type="video/mp4" media="(max-width: 1100px)">
       <source src="assets/video/hero.mp4" type="video/mp4">
     </video>
@@ -235,8 +236,9 @@
     </div>
     <div class="about__film" data-film-dock>
       <div class="film ph ph--dark" data-film>
-        <img src="assets/img/film-video.jpg" alt="" data-optional>
-        <video muted loop playsinline preload="none" poster="assets/img/film-video.jpg" aria-label="Фильм о зимнем Алтае" data-film-video>
+        <picture><source media="(max-width: 760px)" srcset="assets/img/film-m.jpg"><img src="assets/img/film-video.jpg" alt="" data-optional></picture>
+        <video muted loop playsinline preload="none" poster="assets/img/film-video.jpg" aria-label="Фильм о зимнем Алтае" data-film-video
+          data-src-pc="assets/video/hero.mp4" data-src-touch="assets/video/hero-720.mp4" data-src-phone="assets/video/film-m.mp4" data-poster-phone="assets/img/film-m.jpg">
           <source src="assets/video/hero-720.mp4" type="video/mp4" media="(max-width: 1100px)">
       <source src="assets/video/hero.mp4" type="video/mp4">
         </video>
@@ -818,7 +820,7 @@
       </section>
     </div>
     <div class="info-modal__actions">
-      <button class="btn btn--primary" type="button" data-memo-print>Сохранить в PDF <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg></button>
+      <a class="btn btn--primary" href="assets/docs/altai-pamyatka-uchastnika.pdf" download="ALTAI — памятка участника.pdf" data-memo-pdf>Скачать PDF <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
       <button class="btn btn--secondary" type="button" data-close>Закрыть</button>
     </div>
   </div>
@@ -850,7 +852,7 @@
     </div>
     <div class="status-banner" role="alert" hidden data-form-error><svg class="icon" aria-hidden="true"><use href="#i-circle-alert"/></svg><span>Проверьте отмеченные поля</span></div>
     <div class="field" data-field="name">
-      <label class="field__label" for="name-{id}">Имя*</label>
+      <label class="field__label" for="name-{id}">Ваше имя*</label>
       <input class="field__input" id="name-{id}" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required>
       <p class="field__error" hidden><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"/></svg>Укажите имя</p>
     </div>
@@ -863,7 +865,7 @@
       </div>
     </fieldset>
     <div class="field" data-field="contact">
-      <label class="field__label" for="contact-{id}" data-contact-label>Ник в Telegram или номер*</label>
+      <label class="field__label" for="contact-{id}" data-contact-label>Ник в&nbsp;Telegram*</label>
       <input class="field__input" id="contact-{id}" name="contact" type="text" placeholder="@username" required>
       <p class="field__error" hidden><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"/></svg><span data-contact-error>Ник — от 5 символов: латиница, цифры и _ (например, @altai_trip). Или номер: +7 900 000-00-00</span></p>
     </div>
@@ -897,7 +899,8 @@
       <p class="t-caption form-price__excl">Авиабилеты, страховка и трансфер оплачиваются отдельно</p>
       <p class="form-submit-error" role="alert" hidden data-submit-error><svg class="icon icon--16" aria-hidden="true"><use href="#i-circle-alert"/></svg><span data-submit-error-text>Заявка не отправлена: заполните отмеченные поля</span></p>
       <button class="btn btn--primary btn--block" type="submit"><span data-submit-label>Оставить заявку</span></button>
-      <p class="t-small apply-form__note">Оплата не сейчас: пришлём договор, место закрепим после предоплаты 30%. Условия поездки — в <a href="#legal-offer" data-open-legal="offer">договоре-оферте</a>; договор заключается с внесением предоплаты. * — обязательные поля. Как мы обрабатываем данные — в <a href="#legal-privacy" data-open-legal="privacy">Политике конфиденциальности</a>.</p>
+      <p class="t-small apply-form__note apply-form__note--short">Сейчас платить не нужно. Координатор ответит в&nbsp;течение дня.</p>
+      <p class="t-small apply-form__note apply-form__note--full">Оплата не сейчас: пришлём договор, место закрепим после предоплаты 30%. Условия поездки — в <a href="#legal-offer" data-open-legal="offer">договоре-оферте</a>; договор заключается с внесением предоплаты. * — обязательные поля. Как мы обрабатываем данные — в <a href="#legal-privacy" data-open-legal="privacy">Политике конфиденциальности</a>.</p>
     </div>
   </form>
   <div class="apply-success" hidden data-apply-success tabindex="-1">
@@ -914,6 +917,6 @@
 </template>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/data.js?v=20261123-7"></script>
-<script src="js/main.js?v=20261130-1"></script>
+<script src="js/main.js?v=20261207-1"></script>
 </body>
 </html>
